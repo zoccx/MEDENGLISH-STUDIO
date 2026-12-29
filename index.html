@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <!-- JSZip para leitura nativa no navegador de arquivos Word (.docx), PowerPoint (.pptx), ODT e ODP -->
+  <!-- JSZip para leitura direta no navegador de Word (.docx), PowerPoint (.pptx), ODT e ODP -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <script>
     // Aplica o tema salvo imediatamente antes da renderização para evitar flash branco
@@ -88,7 +88,7 @@
       --text-secondary: #e2e8f0;
       --text-muted: #94a3b8;
 
-      /* Alto contraste no Modo Escuro */
+      /* Alto contraste garantido no Modo Escuro */
       --docs-rail: #2a3b57;
       --docs-row-hover: #1d2b44;
       --docs-row-active-bg: rgba(20, 184, 166, 0.20);
@@ -355,7 +355,7 @@
       box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.35);
     }
 
-    /* Zona de arrastar e soltar arquivos (PDF, DOCX, PPTX, imagens) */
+    /* Zona de arrastar e soltar arquivos */
     .dropzone-over {
       border-color: #0d9488 !important;
       background-color: rgba(20, 184, 166, 0.10) !important;
@@ -391,16 +391,14 @@
         </div>
         <div>
           <span class="text-base font-extrabold tracking-tight text-slate-900 block leading-none">MedEnglish <span class="text-brand-600">Studio</span></span>
-          <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">USMLE • Voz + Planilha</span>
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">USMLE • Voz Neural + Planilha</span>
         </div>
       </button>
 
       <!-- Navegação Desktop -->
-      <nav id="desktopNav" class="hidden md:flex items-center gap-1 bg-slate-100/80 p-1 rounded-2xl border border-slate-200/70">
-        <!-- Renderizado dinamicamente -->
-      </nav>
+      <nav id="desktopNav" class="hidden md:flex items-center gap-1 bg-slate-100/80 p-1 rounded-2xl border border-slate-200/70"></nav>
 
-      <!-- Ações Rápidas: Parar Áudio Global, Sync Planilha, Tema Escuro e Configurações -->
+      <!-- Ações Rápidas -->
       <div class="flex items-center gap-1.5 sm:gap-2">
         <button id="globalStopAudioBtn" onclick="stopAllAudio()" title="Parar qualquer áudio em reprodução" class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold shadow-xs transition animate-fade">
           <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
@@ -430,25 +428,17 @@
   </header>
 
   <!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
-  <main id="appMain" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 pb-24 md:pb-10">
-    <!-- Renderizado dinamicamente por renderCurrentPage() -->
-  </main>
+  <main id="appMain" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 pb-24 md:pb-10"></main>
 
   <!-- ==================== DOCK INSPETOR MOBILE (NÃO-BLOQUEANTE) ==================== -->
-  <div id="mobileInspectorDock" class="hidden sm:hidden fixed bottom-16 inset-x-0 z-30 px-3 pb-2 pointer-events-none">
-    <!-- Renderizado dinamicamente quando uma palavra/expressão é selecionada no celular -->
-  </div>
+  <div id="mobileInspectorDock" class="hidden sm:hidden fixed bottom-16 inset-x-0 z-30 px-3 pb-2 pointer-events-none"></div>
 
   <!-- ==================== NAVEGAÇÃO INFERIOR MOBILE ==================== -->
-  <nav id="mobileNav" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 py-1.5 flex items-center justify-around" style="padding-bottom: calc(0.375rem + env(safe-area-inset-bottom, 0px));">
-    <!-- Renderizado dinamicamente -->
-  </nav>
+  <nav id="mobileNav" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 py-1.5 flex items-center justify-around" style="padding-bottom: calc(0.375rem + env(safe-area-inset-bottom, 0px));"></nav>
 
-  <!-- ==================== MODAL GENÉRICO (GUIAS, CENÁRIOS, RESET, CONFIRMAÇÕES) ==================== -->
+  <!-- ==================== MODAL GENÉRICO ==================== -->
   <div id="genericModalBackdrop" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeGenericModal()">
-    <div id="genericModalContent" class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-md w-full p-6 animate-fade max-h-[90vh] overflow-y-auto">
-      <!-- Conteúdo dinâmico do modal -->
-    </div>
+    <div id="genericModalContent" class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-md w-full p-6 animate-fade max-h-[90vh] overflow-y-auto"></div>
   </div>
 
   <!-- ==================== MODAL PRONUNCIATION COACH ==================== -->
@@ -513,7 +503,6 @@
       </div>
       <p id="drivingPhaseBadge" class="inline-block px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-bold text-brand-300">Aguardando início</p>
 
-      <!-- Correção em Português (Brasil) quando houver ajuste -->
       <div id="drivingPtFeedbackBox" class="hidden mx-auto max-w-xl bg-amber-500/15 border border-amber-400/40 rounded-2xl px-4 py-3 text-left space-y-1">
         <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300 block">🇧🇷 Dica / Correção em Português</span>
         <p id="drivingPtFeedbackText" class="text-sm font-medium text-amber-100 leading-snug"></p>
@@ -543,14 +532,40 @@
   <!-- ==================== SCRIPT DA APLICAÇÃO ==================== -->
   <script>
     /* ============================================================================
-       1. CONSTANTES, CLASSIFICAÇÃO DE VOCABULÁRIO E DADOS INICIAIS
+       1. CONSTANTES, MODELOS GEMINI ANTI-404, VOZES NEURAIS E DADOS INICIAIS
        ============================================================================ */
     const IS_GAS = (typeof google !== 'undefined' && google.script && google.script.run);
     const STORAGE_KEY = 'medenglish_studio_v3_state';
     const THEME_STORAGE_KEY = 'medenglish_theme';
     const CUSTOM_API_KEY_STORAGE = 'medenglish_studio_custom_apikey';
     const SCRIPT_URL_STORAGE = 'medenglish_studio_script_api_url';
-    const GEMINI_MODEL = 'gemini-2.5-flash';
+    const WORD_CACHE_STORAGE = 'medenglish_word_cache_v1';
+    const WORKING_MODEL_STORAGE = 'medenglish_working_model_v2';
+
+    const GEMINI_FALLBACK_MODELS = [
+      'gemini-3.5-flash-lite',
+      'gemini-helium',
+      'gemini-3.8-flash',
+      'gemini-3.6-flash',
+      'gemini-2.5-flash-lite'
+    ];
+
+    const AI_TTS_FALLBACK_MODELS = [
+      'gemini-3.8-flash-lite-tts',
+      'gemini-3.8-flash-tts',
+      'gemini-2.5-flash-tts'
+    ];
+
+    const AI_STUDIO_VOICES = [
+      { id: 'Charon',  label: 'Charon — Masculina, clara e informativa (Ideal Dr. Alex / USMLE)' },
+      { id: 'Kore',    label: 'Kore — Feminina, firme e articulação nítida (Ideal pronúncia)' },
+      { id: 'Sulafat', label: 'Sulafat — Feminina, calorosa e super natural (Ideal tutoria)' },
+      { id: 'Puck',    label: 'Puck — Masculina, leve e dinâmica (Conversação)' },
+      { id: 'Aoede',   label: 'Aoede — Feminina, suave e pausada' },
+      { id: 'Achird',  label: 'Achird — Masculina, amigável e acolhedora' },
+      { id: 'Fenrir',  label: 'Fenrir — Masculina, expressiva e envolvente' },
+      { id: 'Gacrux',  label: 'Gacrux — Madura, estilo congresso/documentário' }
+    ];
 
     const DEFAULT_FOLDERS = [
       {
@@ -594,7 +609,6 @@
     const FOLDER_ICONS = ['🎯', '🧠', '🔬', '🫀', '🫁', '🧬', '🩺', '💊', '📚', '✈️', '🗣️', '📝'];
     const SCENARIO_ICONS = ['🩺', '🏥', '🚑', '📋', '🎯', '🎤', '🧪', '✈️', '☕', '💼', '📞', '🩻'];
 
-    // Classificação semântica em chaves expansíveis para Verbos & Expressões
     const VOCAB_GROUPS = [
       {
         id: 'cause_origin',
@@ -695,24 +709,14 @@
           }
         ],
         words: {
-          "most": { pt: "a maioria", phon: "môust", ipa: "/moʊst/", note: "" },
-          "of": { pt: "de / do / da", phon: "âv", ipa: "/ʌv/", note: "Sempre com som de 'v', nunca de 'f'." },
-          "the": { pt: "o / a / os / as", phon: "dâ / di", ipa: "/ðə/", note: "Vira 'di' antes de som vocálico." },
-          "nervous": { pt: "nervoso", phon: "NÂR-vâs", ipa: "/ˈnɜːr.vəs/", note: "O -ous final é um 'âs' curto." },
-          "system's": { pt: "do sistema", phon: "SÍS-tâmz", ipa: "/ˈsɪs.təmz/", note: "Possessivo com som de 'z'." },
-          "cells": { pt: "células", phon: "sélz", ipa: "/sɛlz/", note: "" },
-          "tissues": { pt: "tecidos", phon: "TÍ-chuz", ipa: "/ˈtɪʃ.uːz/", note: "O 'ss' tem som de 'ch/sh'." },
-          "originate": { pt: "originam-se", phon: "â-RÍ-djâ-nêit", ipa: "/əˈrɪdʒ.ə.neɪt/", note: "O 'g' tem som de 'dj'." },
           "ectoderm": { pt: "ectoderma", phon: "ÉK-tâ-dârm", ipa: "/ˈɛk.tə.dɜːrm/", note: "" },
           "known": { pt: "conhecido(a)", phon: "nôun", ipa: "/noʊn/", note: "O 'k' inicial é mudo." },
           "neural": { pt: "neural", phon: "NÚ-râl", ipa: "/ˈnʊr.əl/", note: "Nos EUA predomina NÚ-râl." },
           "splits": { pt: "divide-se", phon: "splits", ipa: "/splɪts/", note: "Sem 'i' antes do 's'." },
-          "through": { pt: "através de / por meio de", phon: "thru", ipa: "/θruː/", note: "Língua entre os dentes; 'gh' é mudo." },
           "neurulation": { pt: "neurulação", phon: "nu-riâ-LÊI-shân", ipa: "/ˌnʊr.jəˈleɪ.ʃən/", note: "" },
           "retina": { pt: "retina", phon: "RÉ-ti-nâ", ipa: "/ˈrɛt.ɪ.nə/", note: "Força na primeira sílaba (RÉ)." },
-          "peripheral": { pt: "periférico(a)", phon: "pâ-RÍ-fâ-râl", ipa: "/pəˈrɪf.ər.əl/", note: "Força no RÍ." },
           "ganglia": { pt: "gânglios", phon: "GÊN-gli-â", ipa: "/ˈɡæŋ.ɡli.ə/", note: "Dois 'g' duros." },
-          "skull's": { pt: "do crânio", phon: "skâlz", ipa: "/skʌlz/", note: "Possessivo de skull." },
+          "skull": { pt: "crânio", phon: "skâl", ipa: "/skʌl/", note: "" },
           "melanocytes": { pt: "melanócitos", phon: "mâ-LÉ-nâ-sáits", ipa: "/məˈlæn.ə.saɪts/", note: "Sufixo -cytes sempre soa 'sáits'." },
           "adrenal": { pt: "adrenal", phon: "â-DRÍ-nâl", ipa: "/əˈdriː.nəl/", note: "O 'e' vira Í longo." },
           "medulla": { pt: "medula / bulbo", phon: "mâ-DÂ-lâ", ipa: "/məˈdʌl.ə/", note: "Nos EUA predomina mâ-DÂ-lâ." }
@@ -765,7 +769,6 @@
         ],
         words: {
           "waardenburg": { pt: "Waardenburg", phon: "VÁR-dân-bârg", ipa: "/ˈvɑːr.dən.bɜːrɡ/", note: "" },
-          "syndrome": { pt: "síndrome", phon: "SÍN-drôum", ipa: "/ˈsɪn.droʊm/", note: "Sem vogal após o 'm' final." },
           "congenital": { pt: "congênito(a)", phon: "kân-DJÉ-ni-tâl", ipa: "/kənˈdʒɛn.ɪ.təl/", note: "" },
           "brachycephaly": { pt: "braquicefalia", phon: "brêi-ki-SÉ-fâ-li", ipa: "/ˌbreɪ.kiˈsɛf.ə.li/", note: "Força no SÉ." },
           "underlying": { pt: "subjacentes / de base", phon: "ân-dâr-LÁI-in", ipa: "/ˌʌn.dərˈlaɪ.ɪŋ/", note: "" }
@@ -834,7 +837,6 @@
         ],
         words: {
           "fetal": { pt: "fetal", phon: "FÍ-tâl", ipa: "/ˈfiː.təl/", note: "" },
-          "vesicles": { pt: "vesículas", phon: "VÉ-si-kâlz", ipa: "/ˈvɛs.ɪ.kəlz/", note: "Força na primeira sílaba." },
           "forebrain": { pt: "prosencéfalo", phon: "FÓR-brêin", ipa: "/ˈfɔːr.breɪn/", note: "" },
           "midbrain": { pt: "mesencéfalo", phon: "MÍD-brêin", ipa: "/ˈmɪd.breɪn/", note: "" },
           "hindbrain": { pt: "rombencéfalo", phon: "HÁIND-brêin", ipa: "/ˈhaɪnd.breɪn/", note: "'Hind' rima com 'mind'." },
@@ -896,7 +898,6 @@
           }
         ],
         words: {
-          "tube's": { pt: "do tubo", phon: "tubz", ipa: "/tuːbz/", note: "Possessivo de tube." },
           "doesn't": { pt: "não (3ª pessoa)", phon: "DÂ-zânt", ipa: "/ˈdʌz.ənt/", note: "Contração de does not." },
           "anencephaly": { pt: "anencefalia", phon: "é-nên-SÉ-fâ-li", ipa: "/ˌæn.ɛnˈsɛf.ə.li/", note: "Força no SÉ." },
           "vertebrae": { pt: "vértebras", phon: "VÂR-tâ-brêi", ipa: "/ˈvɜːr.tə.breɪ/", note: "Plural latino." },
@@ -945,7 +946,7 @@
       }
     };
 
-    /* ====== FIM DA PARTE 2 DE 5 (index.html 1/4) — COLE A PARTE 3 LOGO ABAIXO ====== */
+    /* ====== FIM DA PARTE 1 DE 5 — COLE A PARTE 2 LOGO ABAIXO ====== */
     /* ============================================================================
        2. ESTADO DA APLICAÇÃO & PONTE UNIFICADA (PLANILHA CLOUD / GITHUB / CLOUDFLARE)
        ============================================================================ */
@@ -954,7 +955,7 @@
         try { return localStorage.getItem(THEME_STORAGE_KEY) || 'system'; } catch (e) { return 'system'; }
       })(),
       page: 'library', // 'library' | 'study' | 'vocab' | 'lab' | 'conversation' | 'settings'
-      scriptApiUrl: '', // URL da implantação do Código.gs quando hospedado no GitHub Pages / Cloudflare Pages
+      scriptApiUrl: '', // URL da implantação /exec do Código.gs (GitHub Pages / Cloudflare Pages)
       customApiKey: '',
       hasServerApiKey: false,
       spreadsheetUrl: '',
@@ -975,12 +976,13 @@
       scores: {},
       labHistory: [],
       savedConversations: [],
+      wordCache: {}, // Cache global de palavras traduzidas pela IA (reaproveitado em todas as lições)
       activeLabLesson: null,
       // Importador Universal: PDF, Google Docs, Google Slides, Word (.docx), PowerPoint (.pptx), ODT/ODP, TXT/MD/HTML e Imagens
-      pendingAttachments: [], // [{ id, kind: 'text'|'binary', sourceType, name, mimeType, size, text?, base64?, preview?, truncated? }]
+      pendingAttachments: [],
       importOptions: {
-        splitMode: 'auto',   // 'single' | 'auto' (divide documentos longos em várias lições organizadas)
-        sourceLang: 'auto',  // 'auto' | 'en' | 'pt_to_en' (adapta material em PT para lição em EN se necessário)
+        splitMode: 'auto',   // 'single' | 'auto'
+        sourceLang: 'auto',  // 'auto' | 'en' | 'pt_to_en'
         googleLinkInput: ''
       },
       vocabFilter: {
@@ -1002,12 +1004,16 @@
       },
       audio: {
         rate: 0.75,
+        ttsEngine: 'ai_neural', // 'ai_neural' (Estúdio Gemini 3.8 TTS) | 'browser' (Offline)
+        aiVoiceEn: 'Charon',
+        aiVoicePt: 'Sulafat',
         voiceName: '',
         ptVoiceName: '',
         isPlayingAll: false,
         shadowingIdx: null,
         shadowingTimer: null,
         isSpeaking: false,
+        isLoadingSpeech: false,
         activeSpeechId: null,
         speechGen: 0
       },
@@ -1065,6 +1071,15 @@
           else if (action === 'resetAppData') runner.resetAppDataServer(bodyObj.mode || 'empty', !!bodyObj.clearApiKey);
           else if (action === 'saveApiKey') runner.saveApiKeyServer(bodyObj.apiKey || '');
           else if (action === 'callGemini') runner.callGeminiServer(bodyObj.payload || {}, bodyObj.optionalClientKey || '');
+          else if (action === 'synthesizeSpeech') {
+            runner.synthesizeSpeechServer(
+              bodyObj.text || '',
+              bodyObj.voiceName || 'Charon',
+              bodyObj.lang || 'en-US',
+              bodyObj.style || '',
+              bodyObj.optionalClientKey || ''
+            );
+          }
           else if (action === 'importGoogleDriveLink') runner.importGoogleDriveLinkServer(bodyObj.url || '');
           else reject(new Error('Ação desconhecida: ' + action));
         });
@@ -1085,7 +1100,7 @@
       try {
         return JSON.parse(txt);
       } catch (e) {
-        throw new Error('A URL do Apps Script não retornou JSON válido. Verifique se a implantação do Código.gs está publicada como "Qualquer pessoa" e na Nova Versão.');
+        throw new Error('A URL do Apps Script não retornou JSON válido. Verifique se publicou uma Nova Versão do Código.gs com acesso "Qualquer pessoa".');
       }
     }
 
@@ -1143,7 +1158,10 @@
         recordTranscript: state.conversation.recordTranscript,
         audioRate: state.audio.rate,
         voiceName: state.audio.voiceName,
-        ptVoiceName: state.audio.ptVoiceName
+        ptVoiceName: state.audio.ptVoiceName,
+        ttsEngine: state.audio.ttsEngine || 'ai_neural',
+        aiVoiceEn: state.audio.aiVoiceEn || 'Charon',
+        aiVoicePt: state.audio.aiVoicePt || 'Sulafat'
       };
     }
 
@@ -1164,6 +1182,9 @@
       if (typeof parsed.audioRate === 'number' && !isNaN(parsed.audioRate)) state.audio.rate = parsed.audioRate;
       if (parsed.voiceName) state.audio.voiceName = parsed.voiceName;
       if (parsed.ptVoiceName) state.audio.ptVoiceName = parsed.ptVoiceName;
+      if (parsed.ttsEngine) state.audio.ttsEngine = parsed.ttsEngine;
+      if (parsed.aiVoiceEn) state.audio.aiVoiceEn = parsed.aiVoiceEn;
+      if (parsed.aiVoicePt) state.audio.aiVoicePt = parsed.aiVoicePt;
       if (parsed.theme && ['light', 'dark', 'system'].includes(parsed.theme)) {
         applyTheme(parsed.theme, false);
       }
@@ -1173,6 +1194,8 @@
       try {
         state.customApiKey = localStorage.getItem(CUSTOM_API_KEY_STORAGE) || '';
         state.scriptApiUrl = localStorage.getItem(SCRIPT_URL_STORAGE) || '';
+        const cachedWords = localStorage.getItem(WORD_CACHE_STORAGE);
+        if (cachedWords) state.wordCache = JSON.parse(cachedWords) || {};
       } catch (e) {}
 
       try {
@@ -1190,6 +1213,21 @@
         state.expandedFolders = ['folder-usmle-root', 'folder-neuro-sub'];
         state.lessons = JSON.parse(JSON.stringify(DEFAULT_LESSONS));
       }
+    }
+
+    function saveWordToGlobalCache(word, info) {
+      if (!word || !info) return;
+      const k = String(word).trim().toLowerCase().replace(/’/g, "'");
+      if (!k) return;
+      state.wordCache[k] = {
+        pt: info.pt || '',
+        phon: info.phon || '',
+        ipa: info.ipa || '',
+        note: info.note || ''
+      };
+      try {
+        localStorage.setItem(WORD_CACHE_STORAGE, JSON.stringify(state.wordCache));
+      } catch (e) {}
     }
 
     function updateCloudSyncBadge(status, customLabel = null) {
@@ -1213,7 +1251,7 @@
     function handleCloudBadgeClick() {
       if (!hasCloudBackend()) {
         navigateTo('settings');
-        showToast('Cole a URL do Web App da sua Planilha Google em Config para ativar a sincronização em nuvem.', 'info');
+        showToast('Cole a URL /exec da sua Planilha Google em Importar / Config para ativar a nuvem.', 'info');
         return;
       }
       saveState(true);
@@ -1251,11 +1289,8 @@
         }
       };
 
-      if (immediateCloud) {
-        pushToSheet();
-      } else {
-        cloudSaveTimer = setTimeout(pushToSheet, 750);
-      }
+      if (immediateCloud) pushToSheet();
+      else cloudSaveTimer = setTimeout(pushToSheet, 750);
     }
 
     async function syncFromCloud(showNotification = false) {
@@ -1366,9 +1401,9 @@
         showToast('Digite RESETAR em maiúsculas para confirmar.', 'error');
         return;
       }
+
       const mode = document.querySelector('input[name="resetMode"]:checked')?.value || 'empty';
       const clearApiKey = !!document.getElementById('resetClearApiKey')?.checked;
-
       const btn = document.getElementById('confirmResetBtn');
       if (btn) { btn.disabled = true; btn.textContent = '⏳ Resetando...'; }
 
@@ -1450,7 +1485,7 @@
     }
 
     /* ============================================================================
-       3. UTILITÁRIOS SEGUROS (APÓSTROFOS), TEMA ESCURO, MODAIS E GEMINI API
+       3. UTILITÁRIOS SEGUROS, TEMA ESCURO, MODAIS & GEMINI API ANTI-404
        ============================================================================ */
     function escapeHtml(str) {
       if (str === null || str === undefined) return '';
@@ -1462,10 +1497,6 @@
         .replace(/'/g, '&#39;');
     }
 
-    /**
-     * Codificação 100% segura para atributos onclick="..." — escapa inclusive apóstrofos
-     * como "I've", "I'm", "doesn't" e "Let's".
-     */
     function encodeAttr(str) {
       return encodeURIComponent(String(str || ''))
         .replace(/'/g, '%27')
@@ -1536,8 +1567,7 @@
     }
 
     function closeGenericModal() {
-      const backdrop = document.getElementById('genericModalBackdrop');
-      if (backdrop) backdrop.classList.add('hidden');
+      document.getElementById('genericModalBackdrop')?.classList.add('hidden');
     }
 
     document.addEventListener('keydown', (e) => {
@@ -1590,12 +1620,12 @@
     }
 
     /**
-     * Chama a API do Gemini:
+     * Chama a API do Gemini com proteção anti-404:
      * - Usa o proxy seguro da Planilha Google (Código.gs) por padrão
-     * - Se o usuário salvou uma chave local e está enviando arquivos grandes (ex.: PDF > 4,5 MB),
-     *   chama o endpoint do Gemini diretamente do navegador para maior velocidade e limite maior.
+     * - Quando há chave direta local e o arquivo é grande (PDF > 4,5 MB) ou sem Planilha,
+     *   chama o Gemini direto com cache de modelo funcional + autodescoberta via /v1beta/models.
      */
-    async function callGeminiAPI(payload, maxRetries = 3) {
+    async function callGeminiAPI(payload, maxRetries = 2) {
       const localKey = (state.customApiKey || '').trim();
       const approxSize = JSON.stringify(payload).length;
 
@@ -1612,51 +1642,123 @@
         throw new Error('Configure sua chave da API do Gemini ou conecte sua Planilha Google em Importar / Config.');
       }
 
-      const models = [GEMINI_MODEL, 'gemini-2.0-flash'];
+      let cachedModel = '';
+      try { cachedModel = localStorage.getItem(WORKING_MODEL_STORAGE) || ''; } catch (e) {}
+
+      const queue = [];
+      if (cachedModel) queue.push(cachedModel);
+      for (const m of GEMINI_FALLBACK_MODELS) {
+        if (!queue.includes(m)) queue.push(m);
+      }
+
       let lastErr = 'Falha ao consultar o Gemini.';
+      let quotaErr = '';
 
-      for (const model of models) {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(localKey)}`;
-        let delay = 900;
+      const tryDirectModels = async (modelList) => {
+        for (const rawModel of modelList) {
+          const model = String(rawModel || '').replace(/^models\//, '').trim();
+          if (!model) continue;
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(localKey)}`;
+          let delay = 700;
 
-        for (let attempt = 0; attempt < maxRetries; attempt++) {
-          try {
-            const res = await fetch(url, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(payload)
-            });
-            if (res.ok) return await res.json();
-            if (res.status === 404) {
-              lastErr = `Modelo ${model} indisponível`;
-              break;
-            }
-            if (res.status === 429 || res.status >= 500) {
-              lastErr = `Serviço Gemini ocupado (HTTP ${res.status})`;
+          for (let attempt = 0; attempt < maxRetries; attempt++) {
+            try {
+              const res = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+              });
+              if (res.ok) {
+                try { localStorage.setItem(WORKING_MODEL_STORAGE, model); } catch (e) {}
+                return await res.json();
+              }
+              if (res.status === 404) {
+                if (model === cachedModel) {
+                  try { localStorage.removeItem(WORKING_MODEL_STORAGE); } catch (e) {}
+                }
+                lastErr = `Modelo ${model} indisponível (404).`;
+                break;
+              }
+              if (res.status === 429) {
+                quotaErr = 'Limite temporário da API atingido (429). Aguarde alguns segundos.';
+                lastErr = quotaErr;
+                await new Promise(r => setTimeout(r, delay));
+                delay *= 2;
+                continue;
+              }
+              if (res.status >= 500) {
+                lastErr = `Serviço Gemini ocupado (HTTP ${res.status}).`;
+                await new Promise(r => setTimeout(r, delay));
+                delay *= 2;
+                continue;
+              }
+              const errData = await res.json().catch(() => ({}));
+              throw new Error(errData.error?.message || `HTTP ${res.status}`);
+            } catch (err) {
+              lastErr = err.message;
+              if (attempt === maxRetries - 1) throw err;
               await new Promise(r => setTimeout(r, delay));
               delay *= 2;
-              continue;
             }
-            const errData = await res.json().catch(() => ({}));
-            throw new Error(errData.error?.message || `HTTP ${res.status}`);
-          } catch (err) {
-            lastErr = err.message;
-            if (attempt === maxRetries - 1) throw err;
-            await new Promise(r => setTimeout(r, delay));
-            delay *= 2;
           }
         }
-      }
-      throw new Error(lastErr);
+        return null;
+      };
+
+      const directHit = await tryDirectModels(queue);
+      if (directHit) return directHit;
+
+      // Autodescoberta de modelos ativos caso toda a lista mude no futuro
+      try {
+        const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?pageSize=100&key=${encodeURIComponent(localKey)}`);
+        if (listRes.ok) {
+          const listJson = await listRes.json();
+          const discovered = (listJson.models || [])
+            .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
+            .map(m => String(m.name || '').replace(/^models\//, ''))
+            .filter(id => /^gemini/i.test(id) && !/(embedding|tts|image|live|transcribe|imagen|veo|computer-use|audio-preview)/i.test(id) && !queue.includes(id));
+          if (discovered.length) {
+            const discHit = await tryDirectModels(discovered.slice(0, 5));
+            if (discHit) return discHit;
+          }
+        }
+      } catch (e) {}
+
+      throw new Error(quotaErr || lastErr);
     }
 
     /* ============================================================================
-       4. MOTOR DE ÁUDIO BLINDADO (BOTÃO PARAR + MODO DIREÇÃO CONTÍNUO)
+       4. MOTOR DE VOZ NATIVA NEURAL DE ESTÚDIO (GEMINI 3.8 TTS) + CACHE + FALLBACK
        ============================================================================ */
+    const AI_AUDIO_CACHE = new Map(); // Cache LRU em memória (replay e Shadowing em 0 ms!)
+    const AI_AUDIO_CACHE_MAX = 80;
+
     let availableVoices = [];
     let activeUtteranceRef = null;
     let speechKeepAliveTimer = null;
     let speechWatchdogTimer = null;
+
+    // Elemento <audio> reutilizável (essencial para o Safari no iPhone liberar áudio após fetch)
+    const neuralAudioPlayer = new Audio();
+    neuralAudioPlayer.preload = 'auto';
+    let iosAudioUnlocked = false;
+
+    function unlockIosAudioOnce() {
+      if (iosAudioUnlocked) return;
+      iosAudioUnlocked = true;
+      try {
+        neuralAudioPlayer.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+        const p = neuralAudioPlayer.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            neuralAudioPlayer.pause();
+            neuralAudioPlayer.currentTime = 0;
+          }).catch(() => {});
+        }
+      } catch (e) {}
+    }
+    document.addEventListener('pointerdown', unlockIosAudioOnce, { once: true, passive: true });
+    document.addEventListener('touchstart', unlockIosAudioOnce, { once: true, passive: true });
 
     function loadVoices() {
       if (!('speechSynthesis' in window)) return;
@@ -1679,25 +1781,159 @@
       const target = langPrefix.toLowerCase();
       const matching = availableVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith(target));
       if (matching.length) {
-        return matching.find(v => /google|natural|samantha|aria|jenny|guy|luciana|francisca|maria/i.test(v.name)) || matching[0];
+        return matching.find(v => /natural|online|enhanced|premium|siri|ava|allison|google us|samantha|aria|jenny|guy|francisca|luciana/i.test(v.name)) || matching[0];
       }
       const shortPrefix = target.slice(0, 2);
       return availableVoices.find(v => v.lang && v.lang.toLowerCase().startsWith(shortPrefix)) || null;
     }
 
     function clearSpeechTimers() {
-      if (speechKeepAliveTimer) {
-        clearInterval(speechKeepAliveTimer);
-        speechKeepAliveTimer = null;
+      if (speechKeepAliveTimer) { clearInterval(speechKeepAliveTimer); speechKeepAliveTimer = null; }
+      if (speechWatchdogTimer) { clearTimeout(speechWatchdogTimer); speechWatchdogTimer = null; }
+    }
+
+    function base64ToUint8Array(b64) {
+      const bin = atob(b64);
+      const len = bin.length;
+      const out = new Uint8Array(len);
+      for (let i = 0; i < len; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    /**
+     * Converte áudio retornado pelo Gemini TTS (WAV ou PCM linear 16-bit L16) em Blob URL tocável
+     * em qualquer navegador (Windows 11 Chrome/Edge, Android e iPhone Safari).
+     */
+    function buildPlayableAudioUrl(base64, mimeType = 'audio/wav') {
+      const bytes = base64ToUint8Array(base64);
+      const lowerMime = String(mimeType || 'audio/wav').toLowerCase();
+
+      const isRiff = bytes.length > 4 && bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46;
+      if (isRiff || /mpeg|mp3|ogg|webm|mp4|aac/.test(lowerMime)) {
+        const blob = new Blob([bytes], { type: isRiff ? 'audio/wav' : mimeType.split(';')[0] });
+        return URL.createObjectURL(blob);
       }
-      if (speechWatchdogTimer) {
-        clearTimeout(speechWatchdogTimer);
-        speechWatchdogTimer = null;
+
+      // Envolve PCM 16-bit mono com cabeçalho WAV RIFF padrão (44 bytes)
+      const rateMatch = lowerMime.match(/rate=(\d+)/);
+      const sampleRate = rateMatch ? Number(rateMatch[1]) : 24000;
+      const header = new ArrayBuffer(44);
+      const view = new DataView(header);
+      const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
+
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + bytes.length, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true); // PCM linear
+      view.setUint16(22, 1, true); // mono
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, bytes.length, true);
+
+      const wavBlob = new Blob([header, bytes], { type: 'audio/wav' });
+      return URL.createObjectURL(wavBlob);
+    }
+
+    function getCacheEntryUrl(cacheKey) {
+      if (!AI_AUDIO_CACHE.has(cacheKey)) return null;
+      const val = AI_AUDIO_CACHE.get(cacheKey);
+      AI_AUDIO_CACHE.delete(cacheKey);
+      AI_AUDIO_CACHE.set(cacheKey, val);
+      return val;
+    }
+
+    function putCacheEntryUrl(cacheKey, blobUrl) {
+      if (AI_AUDIO_CACHE.size >= AI_AUDIO_CACHE_MAX) {
+        const oldestKey = AI_AUDIO_CACHE.keys().next().value;
+        const oldUrl = AI_AUDIO_CACHE.get(oldestKey);
+        if (oldUrl) { try { URL.revokeObjectURL(oldUrl); } catch (e) {} }
+        AI_AUDIO_CACHE.delete(oldestKey);
       }
+      AI_AUDIO_CACHE.set(cacheKey, blobUrl);
+    }
+
+    /**
+     * Sintetiza voz nativa neural de estúdio (Gemini 3.8 TTS) com cache automático em memória.
+     */
+    async function fetchNeuralTtsBlobUrl(text, lang = 'en-US') {
+      const isPt = String(lang || 'en-US').toLowerCase().startsWith('pt');
+      const voiceName = isPt ? (state.audio.aiVoicePt || 'Sulafat') : (state.audio.aiVoiceEn || 'Charon');
+      const cacheKey = `${voiceName}|${isPt ? 'pt' : 'en'}|${text}`;
+      const cached = getCacheEntryUrl(cacheKey);
+      if (cached) return cached;
+
+      const style = isPt
+        ? 'Natural, warm, clear Brazilian Portuguese accent'
+        : 'Natural, clear, articulate General American English medical pronunciation';
+
+      // 1) Via proxy seguro na Planilha Google (Código.gs)
+      if (hasCloudBackend()) {
+        const res = await callBackendAction('synthesizeSpeech', {
+          text,
+          voiceName,
+          lang,
+          style,
+          optionalClientKey: (state.customApiKey || '').trim()
+        });
+        if (res && res.ok && res.audioBase64) {
+          const url = buildPlayableAudioUrl(res.audioBase64, res.mimeType || 'audio/wav');
+          putCacheEntryUrl(cacheKey, url);
+          return url;
+        }
+        throw new Error(res?.error || 'Falha na síntese neural.');
+      }
+
+      // 2) Chamada direta caso o usuário tenha salvo a chave localmente sem conectar Planilha
+      const localKey = (state.customApiKey || '').trim();
+      if (!localKey) throw new Error('Sem chave Gemini configurada.');
+
+      const payloadVariants = [
+        {
+          contents: [{ role: 'user', parts: [{ text, speechMetadata: { style } }] }],
+          generationConfig: {
+            responseModalities: ['AUDIO'],
+            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } }
+          }
+        },
+        {
+          contents: [{ role: 'user', parts: [{ text }] }],
+          generationConfig: {
+            responseModalities: ['AUDIO'],
+            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } }
+          }
+        }
+      ];
+
+      for (const model of AI_TTS_FALLBACK_MODELS) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(localKey)}`;
+        for (const body of payloadVariants) {
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+          });
+          if (res.status === 404) break;
+          if (!res.ok) continue;
+          const json = await res.json();
+          const parts = json?.candidates?.[0]?.content?.parts || [];
+          const inline = parts.find(p => p.inlineData?.data)?.inlineData;
+          if (inline?.data) {
+            const blobUrl = buildPlayableAudioUrl(inline.data, inline.mimeType || 'audio/wav');
+            putCacheEntryUrl(cacheKey, blobUrl);
+            return blobUrl;
+          }
+        }
+      }
+      throw new Error('Modelo de voz neural indisponível.');
     }
 
     function updateAudioButtonsUI() {
-      const anyPlaying = !!(state.audio.isSpeaking || state.audio.isPlayingAll || state.audio.shadowingIdx !== null);
+      const anyPlaying = !!(state.audio.isSpeaking || state.audio.isLoadingSpeech || state.audio.isPlayingAll || state.audio.shadowingIdx !== null);
 
       const globalBtn = document.getElementById('globalStopAudioBtn');
       if (globalBtn) {
@@ -1709,14 +1945,19 @@
         const sid = btn.getAttribute('data-speech-id');
         const playLabel = btn.getAttribute('data-play-label') || '▶ Ouvir';
         const stopLabel = btn.getAttribute('data-stop-label') || '⏹ Parar';
-        const isActive = !!(state.audio.isSpeaking && state.audio.activeSpeechId === sid);
+        const isActive = !!(state.audio.activeSpeechId === sid && (state.audio.isSpeaking || state.audio.isLoadingSpeech));
 
-        if (isActive) {
+        if (isActive && state.audio.isLoadingSpeech) {
+          btn.textContent = '⏳ Voz...';
+          btn.classList.add('!bg-amber-600', '!text-white', '!border-amber-600');
+          btn.classList.remove('!bg-rose-600', '!border-rose-600');
+        } else if (isActive) {
           btn.textContent = stopLabel;
           btn.classList.add('!bg-rose-600', '!text-white', '!border-rose-600');
+          btn.classList.remove('!bg-amber-600', '!border-amber-600');
         } else {
           btn.textContent = playLabel;
-          btn.classList.remove('!bg-rose-600', '!text-white', '!border-rose-600');
+          btn.classList.remove('!bg-rose-600', '!bg-amber-600', '!text-white', '!border-rose-600', '!border-amber-600');
         }
       });
     }
@@ -1725,14 +1966,25 @@
       state.audio.speechGen++;
       clearSpeechTimers();
       activeUtteranceRef = null;
+
+      try {
+        neuralAudioPlayer.onended = null;
+        neuralAudioPlayer.onerror = null;
+        neuralAudioPlayer.pause();
+        neuralAudioPlayer.currentTime = 0;
+      } catch (e) {}
+
       if ('speechSynthesis' in window) {
         try { window.speechSynthesis.cancel(); } catch (e) {}
       }
+
       const wasLooping = state.audio.isPlayingAll || state.audio.shadowingIdx !== null;
       state.audio.isPlayingAll = false;
       state.audio.shadowingIdx = null;
       state.audio.isSpeaking = false;
+      state.audio.isLoadingSpeech = false;
       state.audio.activeSpeechId = null;
+
       if (state.audio.shadowingTimer) {
         clearTimeout(state.audio.shadowingTimer);
         state.audio.shadowingTimer = null;
@@ -1743,20 +1995,18 @@
       }
     }
 
-    function speakText(text, rate = null, lang = 'en-US', onEnd = null, speechId = null) {
-      const cleanText = String(text || '').trim();
-      if (!('speechSynthesis' in window) || !cleanText) {
+    function speakWithBrowserTTS(cleanText, effectiveRate, lang, myGen, onEnd) {
+      if (!('speechSynthesis' in window)) {
+        state.audio.isSpeaking = false;
+        state.audio.isLoadingSpeech = false;
+        state.audio.activeSpeechId = null;
+        updateAudioButtonsUI();
         if (onEnd) onEnd();
         return;
       }
-      state.audio.speechGen++;
-      const myGen = state.audio.speechGen;
-      clearSpeechTimers();
-      try { window.speechSynthesis.cancel(); } catch (e) {}
 
-      const effectiveRate = rate || state.audio.rate || 0.75;
+      state.audio.isLoadingSpeech = false;
       state.audio.isSpeaking = true;
-      state.audio.activeSpeechId = speechId;
       updateAudioButtonsUI();
 
       const utt = new SpeechSynthesisUtterance(cleanText);
@@ -1784,18 +2034,11 @@
       utt.onend = finish;
       utt.onerror = finish;
 
-      // Proteção contra pausa silenciosa do Chrome em falas mais longas
       speechKeepAliveTimer = setInterval(() => {
-        if (myGen !== state.audio.speechGen) {
-          clearSpeechTimers();
-          return;
-        }
-        try {
-          if (window.speechSynthesis.paused) window.speechSynthesis.resume();
-        } catch (e) {}
+        if (myGen !== state.audio.speechGen) { clearSpeechTimers(); return; }
+        try { if (window.speechSynthesis.paused) window.speechSynthesis.resume(); } catch (e) {}
       }, 3500);
 
-      // Watchdog de segurança para o Modo Direção nunca ficar travado
       const maxDurationMs = Math.max(8500, Math.ceil((cleanText.length / Math.max(0.5, effectiveRate)) * 125) + 5000);
       speechWatchdogTimer = setTimeout(() => {
         if (!finished && myGen === state.audio.speechGen) {
@@ -1804,15 +2047,93 @@
         }
       }, maxDurationMs);
 
-      try {
-        window.speechSynthesis.speak(utt);
-      } catch (err) {
-        finish();
+      try { window.speechSynthesis.speak(utt); } catch (err) { finish(); }
+    }
+
+    function speakText(text, rate = null, lang = 'en-US', onEnd = null, speechId = null) {
+      const cleanText = String(text || '').trim();
+      if (!cleanText) {
+        if (onEnd) onEnd();
+        return;
       }
+
+      state.audio.speechGen++;
+      const myGen = state.audio.speechGen;
+      clearSpeechTimers();
+
+      try {
+        neuralAudioPlayer.onended = null;
+        neuralAudioPlayer.onerror = null;
+        neuralAudioPlayer.pause();
+      } catch (e) {}
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+
+      const effectiveRate = rate || state.audio.rate || 0.75;
+      state.audio.activeSpeechId = speechId;
+
+      const canUseNeural = (state.audio.ttsEngine !== 'browser')
+        && (hasCloudBackend() || !!(state.customApiKey && state.customApiKey.trim()));
+
+      if (!canUseNeural) {
+        speakWithBrowserTTS(cleanText, effectiveRate, lang, myGen, onEnd);
+        return;
+      }
+
+      state.audio.isLoadingSpeech = true;
+      state.audio.isSpeaking = false;
+      updateAudioButtonsUI();
+
+      fetchNeuralTtsBlobUrl(cleanText, lang)
+        .then((blobUrl) => {
+          if (myGen !== state.audio.speechGen) return;
+
+          state.audio.isLoadingSpeech = false;
+          state.audio.isSpeaking = true;
+          updateAudioButtonsUI();
+
+          let finished = false;
+          const finish = () => {
+            if (finished) return;
+            finished = true;
+            clearSpeechTimers();
+            if (myGen !== state.audio.speechGen) return;
+            state.audio.isSpeaking = false;
+            state.audio.activeSpeechId = null;
+            updateAudioButtonsUI();
+            if (onEnd) onEnd();
+          };
+
+          neuralAudioPlayer.src = blobUrl;
+          neuralAudioPlayer.playbackRate = Math.max(0.5, Math.min(1.5, effectiveRate));
+          if ('preservesPitch' in neuralAudioPlayer) neuralAudioPlayer.preservesPitch = true;
+          if ('webkitPreservesPitch' in neuralAudioPlayer) neuralAudioPlayer.webkitPreservesPitch = true;
+
+          neuralAudioPlayer.onended = finish;
+          neuralAudioPlayer.onerror = () => {
+            if (myGen !== state.audio.speechGen) return;
+            speakWithBrowserTTS(cleanText, effectiveRate, lang, myGen, onEnd);
+          };
+
+          const playPromise = neuralAudioPlayer.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {
+              if (myGen === state.audio.speechGen) {
+                speakWithBrowserTTS(cleanText, effectiveRate, lang, myGen, onEnd);
+              }
+            });
+          }
+        })
+        .catch((err) => {
+          if (myGen !== state.audio.speechGen) return;
+          console.warn('Fallback para voz do dispositivo:', err?.message || err);
+          speakWithBrowserTTS(cleanText, effectiveRate, lang, myGen, onEnd);
+        });
     }
 
     function toggleSpeak(speechId, text, rate = null, lang = 'en-US') {
-      if (state.audio.isSpeaking && state.audio.activeSpeechId === speechId) {
+      if ((state.audio.isSpeaking || state.audio.isLoadingSpeech) && state.audio.activeSpeechId === speechId) {
         stopAllAudio();
         return;
       }
@@ -1822,6 +2143,14 @@
       speakText(text, rate, lang, null, speechId);
     }
 
+    function testSelectedVoice(lang = 'en-US') {
+      const sample = lang.startsWith('pt')
+        ? 'Olá! Sua pronúncia está excelente. Vamos continuar praticando juntos!'
+        : 'Hello Doctor! The nervous tissue consists of a diverse array of specialized cells.';
+      toggleSpeak('test-voice-' + lang, sample, state.audio.rate || 0.85, lang);
+    }
+
+    /* ====== FIM DA PARTE 2 DE 5 — COLE A PARTE 3 LOGO ABAIXO ====== */
     /* ============================================================================
        5. NAVEGAÇÃO PRINCIPAL & RENDERIZAÇÃO DO SHELL
        ============================================================================ */
@@ -1849,7 +2178,7 @@
 
       renderNavBadges();
       renderCurrentPage();
-      if (typeof updateMobileInspectorDock === 'function') updateMobileInspectorDock();
+      updateMobileInspectorDock();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1901,7 +2230,7 @@
       else if (state.page === 'conversation') main.innerHTML = renderConversationPage();
       else if (state.page === 'settings') main.innerHTML = renderSettingsPage();
       updateAudioButtonsUI();
-      if (typeof updateMobileInspectorDock === 'function') updateMobileInspectorDock();
+      updateMobileInspectorDock();
     }
 
     /* ============================================================================
@@ -2651,10 +2980,151 @@
       `;
     }
 
-    /* ====== FIM DA PARTE 3 DE 5 (index.html 2/4) — COLE A PARTE 4 LOGO ABAIXO ====== */
     /* ============================================================================
-       7. PÁGINA 2: ESTUDAR + INSPETOR LATERAL NÃO-BLOQUEANTE + PARAR ÁUDIO
+       7. PÁGINA 2: ESTUDAR + DICIONÁRIO OFFLINE INTELIGENTE + AUTO-TRADUÇÃO + VOZ NEURAL
        ============================================================================ */
+    const CORE_EN_DICT = {
+      "the": { pt: "o / a / os / as", phon: "dâ / di", ipa: "/ðə/", note: "Vira 'di' antes de som vocálico." },
+      "of": { pt: "de / do / da", phon: "âv", ipa: "/ʌv/", note: "Sempre com som de 'v'." },
+      "and": { pt: "e", phon: "énd / ên", ipa: "/ænd/", note: "Na fala corrida, o 'd' costuma suavizar." },
+      "to": { pt: "para / a", phon: "tu / tâ", ipa: "/tuː/", note: "" },
+      "in": { pt: "em / dentro de", phon: "in", ipa: "/ɪn/", note: "" },
+      "a": { pt: "um / uma", phon: "â", ipa: "/ə/", note: "" },
+      "an": { pt: "um / uma (antes de vogal)", phon: "én / ân", ipa: "/æn/", note: "" },
+      "is": { pt: "é / está", phon: "iz", ipa: "/ɪz/", note: "Som final de 'z'." },
+      "are": { pt: "são / estão", phon: "ár", ipa: "/ɑːr/", note: "" },
+      "be": { pt: "ser / estar", phon: "bi", ipa: "/biː/", note: "" },
+      "for": { pt: "para / por", phon: "fór / fâr", ipa: "/fɔːr/", note: "" },
+      "from": { pt: "de / a partir de", phon: "frâm", ipa: "/frʌm/", note: "" },
+      "with": { pt: "com", phon: "uidh", ipa: "/wɪð/", note: "" },
+      "by": { pt: "por / através de", phon: "bái", ipa: "/baɪ/", note: "" },
+      "as": { pt: "como / à medida que / pois", phon: "éz", ipa: "/æz/", note: "" },
+      "at": { pt: "em / no / na", phon: "ét", ipa: "/æt/", note: "" },
+      "on": { pt: "em / sobre", phon: "ón / án", ipa: "/ɑːn/", note: "" },
+      "or": { pt: "ou", phon: "ór", ipa: "/ɔːr/", note: "" },
+      "that": { pt: "que / isso / aquele(a)", phon: "dét", ipa: "/ðæt/", note: "" },
+      "this": { pt: "este / esta / isso", phon: "dis", ipa: "/ðɪs/", note: "" },
+      "these": { pt: "estes / estas / esses", phon: "diz", ipa: "/ðiːz/", note: "Vogal longa ('í') e som de 'z'." },
+      "those": { pt: "aqueles / aquelas", phon: "dôuz", ipa: "/ðoʊz/", note: "" },
+      "it": { pt: "ele / ela / isso", phon: "it", ipa: "/ɪt/", note: "" },
+      "its": { pt: "seu / sua", phon: "its", ipa: "/ɪts/", note: "" },
+      "their": { pt: "seu(s) / sua(s) / deles", phon: "dér", ipa: "/ðɛr/", note: "" },
+      "they": { pt: "eles / elas", phon: "dêi", ipa: "/ðeɪ/", note: "" },
+      "which": { pt: "o qual / que", phon: "uítch", ipa: "/wɪtʃ/", note: "" },
+      "where": { pt: "onde / em que", phon: "uér", ipa: "/wɛr/", note: "" },
+      "when": { pt: "quando", phon: "uên", ipa: "/wɛn/", note: "" },
+      "while": { pt: "enquanto", phon: "uáil", ipa: "/waɪl/", note: "" },
+      "can": { pt: "pode / podem", phon: "kén", ipa: "/kæn/", note: "" },
+      "may": { pt: "pode / podem (possibilidade)", phon: "mêi", ipa: "/meɪ/", note: "" },
+      "also": { pt: "também", phon: "ÓL-sôu", ipa: "/ˈɔːl.soʊ/", note: "" },
+      "each": { pt: "cada / cada um(a)", phon: "ítch", ipa: "/iːtʃ/", note: "" },
+      "both": { pt: "ambos(as)", phon: "bôuth", ipa: "/boʊθ/", note: "Termina com 'th' soprado." },
+      "most": { pt: "a maioria / mais", phon: "môust", ipa: "/moʊst/", note: "" },
+      "such": { pt: "tal / tais", phon: "sâtch", ipa: "/sʌtʃ/", note: "" },
+      "into": { pt: "em / para dentro de", phon: "ÍN-tu", ipa: "/ˈɪn.tuː/", note: "" },
+      "within": { pt: "dentro de / no interior de", phon: "ui-DÍN", ipa: "/wɪˈðɪn/", note: "" },
+      "through": { pt: "através de / por meio de", phon: "thru", ipa: "/θruː/", note: "'gh' é mudo." },
+      "between": { pt: "entre (dois)", phon: "bi-TUÍN", ipa: "/bɪˈtwiːn/", note: "" },
+      "among": { pt: "entre (vários)", phon: "â-MÂNG", ipa: "/əˈmʌŋ/", note: "" },
+      "during": { pt: "durante", phon: "DÚ-rin", ipa: "/ˈdʊr.ɪŋ/", note: "" },
+      "before": { pt: "antes (de)", phon: "bi-FÓR", ipa: "/bɪˈfɔːr/", note: "" },
+      "after": { pt: "depois (de)", phon: "ÉF-târ", ipa: "/ˈæf.tər/", note: "" },
+      "other": { pt: "outro(a)", phon: "Â-dâr", ipa: "/ˈʌð.ər/", note: "" },
+      "various": { pt: "vários / diversos", phon: "VÉ-ri-âs", ipa: "/ˈvɛr.i.əs/", note: "" },
+      "specific": { pt: "específico(a)", phon: "spâ-SÍ-fik", ipa: "/spəˈsɪf.ɪk/", note: "" },
+      "vital": { pt: "vital / essencial", phon: "VÁI-tâl", ipa: "/ˈvaɪ.təl/", note: "O 'i' soa como 'ái'." },
+      "crucial": { pt: "crucial / fundamental", phon: "KRÚ-shâl", ipa: "/ˈkruː.ʃəl/", note: "" },
+      "critical": { pt: "crítico(a) / fundamental", phon: "KRÍ-ti-kâl", ipa: "/ˈkrɪt.ɪ.kəl/", note: "" },
+      "essential": { pt: "essencial", phon: "i-SÊN-shâl", ipa: "/ɪˈsɛn.ʃəl/", note: "" },
+      "primary": { pt: "primário(a) / principal", phon: "PRÁI-mé-ri", ipa: "/ˈpraɪ.mɛr.i/", note: "" },
+      "major": { pt: "principal / importante", phon: "MÊI-djâr", ipa: "/ˈmeɪ.dʒər/", note: "" },
+      "severe": { pt: "grave / severo(a)", phon: "sâ-VÍR", ipa: "/səˈvɪr/", note: "" },
+      "rare": { pt: "raro(a)", phon: "rér", ipa: "/rɛr/", note: "" },
+      "normal": { pt: "normal", phon: "NÓR-mâl", ipa: "/ˈnɔːr.məl/", note: "" },
+      "abnormal": { pt: "anormal", phon: "éb-NÓR-mâl", ipa: "/æbˈnɔːr.məl/", note: "" },
+      "smooth": { pt: "suave / harmonioso / liso", phon: "smúdh", ipa: "/smuːð/", note: "Sem 'i' antes do 's'." },
+      "diverse": { pt: "diverso(a) / variado(a)", phon: "dâ-VÂRS", ipa: "/dɪˈvɜːrs/", note: "" },
+      "specialized": { pt: "especializado(a)", phon: "SPÉ-shâ-láizd", ipa: "/ˈspɛʃ.ə.laɪzd/", note: "" },
+      "unique": { pt: "único(a)", phon: "yu-NÍK", ipa: "/juːˈniːk/", note: "" },
+      "central": { pt: "central", phon: "SÊN-trâl", ipa: "/ˈsɛn.trəl/", note: "" },
+      "peripheral": { pt: "periférico(a)", phon: "pâ-RÍ-fâ-râl", ipa: "/pəˈrɪf.ər.əl/", note: "Força em RÍ." },
+      "nervous": { pt: "nervoso(a)", phon: "NÂR-vâs", ipa: "/ˈnɜːr.vəs/", note: "" },
+      "system": { pt: "sistema", phon: "SÍS-tâm", ipa: "/ˈsɪs.təm/", note: "" },
+      "tissue": { pt: "tecido", phon: "TÍ-chu", ipa: "/ˈtɪʃ.uː/", note: "O 'ss' soa como 'ch/sh'." },
+      "cell": { pt: "célula", phon: "sél", ipa: "/sɛl/", note: "" },
+      "organ": { pt: "órgão", phon: "ÓR-gân", ipa: "/ˈɔːr.ɡən/", note: "" },
+      "body": { pt: "corpo", phon: "BÁ-di", ipa: "/ˈbɑː.di/", note: "" },
+      "brain": { pt: "cérebro / encéfalo", phon: "brêin", ipa: "/breɪn/", note: "" },
+      "nerve": { pt: "nervo", phon: "nârv", ipa: "/nɜːrv/", note: "" },
+      "muscle": { pt: "músculo", phon: "MÂ-sâl", ipa: "/ˈmʌs.əl/", note: "O 'c' é mudo." },
+      "blood": { pt: "sangue", phon: "blâd", ipa: "/blʌd/", note: "" },
+      "bone": { pt: "osso", phon: "bôun", ipa: "/boʊn/", note: "" },
+      "skin": { pt: "pele", phon: "skin", ipa: "/skɪn/", note: "Sem 'i' antes do 's'." },
+      "heart": { pt: "coração", phon: "hárt", ipa: "/hɑːrt/", note: "" },
+      "pain": { pt: "dor", phon: "pêin", ipa: "/peɪn/", note: "" },
+      "loss": { pt: "perda", phon: "lós", ipa: "/lɔːs/", note: "" },
+      "function": { pt: "função / funcionamento", phon: "FÂNK-shân", ipa: "/ˈfʌŋk.ʃən/", note: "" },
+      "operation": { pt: "funcionamento / operação", phon: "á-pâ-RÊI-shân", ipa: "/ˌɑː.pəˈreɪ.ʃən/", note: "" },
+      "structure": { pt: "estrutura", phon: "STRÂK-tchâr", ipa: "/ˈstrʌk.tʃər/", note: "" },
+      "process": { pt: "processo", phon: "PRÁ-sés", ipa: "/ˈprɑː.sɛs/", note: "" },
+      "signal": { pt: "sinal", phon: "SÍG-nâl", ipa: "/ˈsɪɡ.nəl/", note: "" },
+      "protein": { pt: "proteína", phon: "PRÔU-tín", ipa: "/ˈproʊ.tiːn/", note: "" },
+      "receptor": { pt: "receptor", phon: "ri-SÉP-târ", ipa: "/rɪˈsɛp.tər/", note: "" },
+      "membrane": { pt: "membrana", phon: "MÊM-brêin", ipa: "/ˈmɛm.breɪn/", note: "" },
+      "vesicle": { pt: "vesícula", phon: "VÉ-si-kâl", ipa: "/ˈvɛs.ɪ.kəl/", note: "Força na primeira sílaba (VÉ)." },
+      "neuron": { pt: "neurônio", phon: "NÚ-rán", ipa: "/ˈnʊr.ɑːn/", note: "" },
+      "axon": { pt: "axônio", phon: "ÉK-sán", ipa: "/ˈæk.sɑːn/", note: "" },
+      "synapse": { pt: "sinapse", phon: "SÍ-néps", ipa: "/ˈsɪn.æps/", note: "" },
+      "neurotransmitter": { pt: "neurotransmissor", phon: "nu-rôu-trénz-MÍ-târ", ipa: "/ˌnʊr.oʊ.trænzˈmɪt.ər/", note: "" },
+      "disease": { pt: "doença", phon: "di-ZÍZ", ipa: "/dɪˈziːz/", note: "" },
+      "syndrome": { pt: "síndrome", phon: "SÍN-drôum", ipa: "/ˈsɪn.droʊm/", note: "" },
+      "disorder": { pt: "distúrbio / transtorno", phon: "dis-ÓR-dâr", ipa: "/dɪsˈɔːr.dər/", note: "" },
+      "condition": { pt: "condição / doença", phon: "kân-DÍ-shân", ipa: "/kənˈdɪʃ.ən/", note: "" },
+      "symptom": { pt: "sintoma", phon: "SÍMP-tâm", ipa: "/ˈsɪmp.təm/", note: "" },
+      "treatment": { pt: "tratamento", phon: "TRÍT-mânt", ipa: "/ˈtriːt.mənt/", note: "" },
+      "drug": { pt: "fármaco / medicamento", phon: "drâg", ipa: "/drʌɡ/", note: "" },
+      "medication": { pt: "medicamento / medicação", phon: "mê-di-KÊI-shân", ipa: "/ˌmɛd.ɪˈkeɪ.ʃən/", note: "" },
+      "patient": { pt: "paciente", phon: "PÊI-shânt", ipa: "/ˈpeɪ.ʃənt/", note: "" },
+      "response": { pt: "resposta", phon: "ri-SPÁNS", ipa: "/rɪˈspɑːns/", note: "" },
+      "role": { pt: "papel / função", phon: "rôul", ipa: "/roʊl/", note: "" },
+      "risk": { pt: "risco", phon: "risk", ipa: "/rɪsk/", note: "" },
+      "effect": { pt: "efeito", phon: "i-FÉKT", ipa: "/ɪˈfɛkt/", note: "" },
+      "cause": { pt: "causa / causar", phon: "kóz", ipa: "/kɔːz/", note: "" },
+      "result": { pt: "resultado / resultar", phon: "ri-ZÂLT", ipa: "/rɪˈzʌlt/", note: "" },
+      "release": { pt: "liberação / liberar", phon: "ri-LÍS", ipa: "/rɪˈliːs/", note: "" },
+      "transmission": { pt: "transmissão", phon: "trénz-MÍ-shân", ipa: "/trænzˈmɪʃ.ən/", note: "" },
+      "transmit": { pt: "transmitir", phon: "trénz-MÍT", ipa: "/trænzˈmɪt/", note: "" },
+      "facilitate": { pt: "facilitar", phon: "fâ-SÍ-li-têit", ipa: "/fəˈsɪl.ɪ.teɪt/", note: "" },
+      "regulate": { pt: "regular", phon: "RÉ-gyâ-lêit", ipa: "/ˈrɛɡ.jə.leɪt/", note: "" },
+      "detect": { pt: "detectar", phon: "di-TÉKT", ipa: "/dɪˈtɛkt/", note: "" },
+      "inhibit": { pt: "inibir", phon: "in-HÍ-bit", ipa: "/ɪnˈhɪb.ɪt/", note: "" },
+      "prevent": { pt: "prevenir / impedir", phon: "pri-VÊNT", ipa: "/prɪˈvɛnt/", note: "" },
+      "affect": { pt: "afetar", phon: "â-FÉKT", ipa: "/əˈfɛkt/", note: "" },
+      "include": { pt: "incluir", phon: "in-KLÚD", ipa: "/ɪnˈkluːd/", note: "" },
+      "contain": { pt: "conter", phon: "kân-TÊIN", ipa: "/kənˈteɪn/", note: "" },
+      "produce": { pt: "produzir", phon: "prâ-DÚS", ipa: "/prəˈduːs/", note: "" },
+      "develop": { pt: "desenvolver", phon: "di-VÉ-lâp", ipa: "/dɪˈvɛl.əp/", note: "" },
+      "allow": { pt: "permitir", phon: "â-LÁU", ipa: "/əˈlaʊ/", note: "" },
+      "occur": { pt: "ocorrer", phon: "â-KÂR", ipa: "/əˈkɜːr/", note: "" },
+      "bind": { pt: "ligar-se", phon: "báind", ipa: "/baɪnd/", note: "" },
+      "form": { pt: "formar / forma", phon: "fórm", ipa: "/fɔːrm/", note: "" },
+      "lead": { pt: "levar / conduzir", phon: "lid", ipa: "/liːd/", note: "" },
+      "originate": { pt: "originar-se", phon: "â-RÍ-djâ-nêit", ipa: "/əˈrɪdʒ.ə.neɪt/", note: "O 'g' tem som de 'dj'." },
+      "embryonic": { pt: "embrionário(a)", phon: "êm-bri-Á-nik", ipa: "/ˌɛm.briˈɑː.nɪk/", note: "" },
+      "layer": { pt: "camada / folheto", phon: "LÊI-âr", ipa: "/ˈleɪ.ər/", note: "" },
+      "single": { pt: "único(a)", phon: "SÍN-gôu", ipa: "/ˈsɪŋ.ɡəl/", note: "" },
+      "tube": { pt: "tubo", phon: "tub", ipa: "/tuːb/", note: "" },
+      "crest": { pt: "crista", phon: "krést", ipa: "/krɛst/", note: "" },
+      "spinal": { pt: "espinhal", phon: "SPÁI-nâl", ipa: "/ˈspaɪ.nəl/", note: "O 'i' soa 'ái'." },
+      "cord": { pt: "medula / cordão", phon: "kórd", ipa: "/kɔːrd/", note: "" },
+      "cranial": { pt: "craniano(a)", phon: "KRÊI-ni-âl", ipa: "/ˈkreɪ.ni.əl/", note: "" },
+      "connective": { pt: "conjuntivo(a)", phon: "kâ-NÉK-tiv", ipa: "/kəˈnɛk.tɪv/", note: "" },
+      "dorsal": { pt: "dorsal", phon: "DÓR-sâl", ipa: "/ˈdɔːr.səl/", note: "" },
+      "ventral": { pt: "ventral", phon: "VÊN-trâl", ipa: "/ˈvɛn.trəl/", note: "" },
+      "sensory": { pt: "sensitivo(a)", phon: "SÊN-sâ-ri", ipa: "/ˈsɛn.sər.i/", note: "" },
+      "motor": { pt: "motor(a)", phon: "MÔU-târ", ipa: "/ˈmoʊ.tər/", note: "" }
+    };
+
     function renderInteractiveSentence(sentence, sentIdx) {
       const text = sentence.en || '';
       const exprs = (sentence.expressions || [])
@@ -2691,13 +3161,12 @@
           const tid = `s${sentIdx}_e${tokenCounter++}`;
           const activeClass = state.studyUI.activeTokenId === tid ? 'token-active' : '';
           const payload = encodeAttr(JSON.stringify(seg.expr));
-          return `<span data-token-id="${tid}" data-expr="${payload}" onclick="handleTokenClick(this)" class="expr-token ${activeClass}">${escapeHtml(seg.text)}</span>`;
+          return `<span data-token-id="${tid}" data-sent-idx="${sentIdx}" data-expr="${payload}" onclick="handleTokenClick(this)" class="expr-token ${activeClass}">${escapeHtml(seg.text)}</span>`;
         }
-        // Preserva apóstrofos (system's, doesn't) e termos compostos com hífen (alpha-fetoprotein)
         return seg.text.replace(/([A-Za-z]+(?:['’-][A-Za-z]+)*)/g, (match) => {
           const tid = `s${sentIdx}_w${tokenCounter++}`;
           const activeClass = state.studyUI.activeTokenId === tid ? 'token-active' : '';
-          return `<span data-token-id="${tid}" data-word="${encodeAttr(match)}" onclick="handleTokenClick(this)" class="word-token ${activeClass}">${escapeHtml(match)}</span>`;
+          return `<span data-token-id="${tid}" data-sent-idx="${sentIdx}" data-word="${encodeAttr(match)}" onclick="handleTokenClick(this)" class="word-token ${activeClass}">${escapeHtml(match)}</span>`;
         });
       }).join('');
     }
@@ -2706,37 +3175,100 @@
       const tid = el.getAttribute('data-token-id');
       state.studyUI.activeTokenId = tid;
 
-      // Atualiza o destaque sem fechar ou recarregar a lição
+      // Mantém a lição sempre aberta, atualizando apenas o destaque do token ativo
       document.querySelectorAll('.token-active').forEach(node => node.classList.remove('token-active'));
       el.classList.add('token-active');
 
+      const sentIdxAttr = el.getAttribute('data-sent-idx');
+      const sentIdx = sentIdxAttr !== null ? Number(sentIdxAttr) : null;
+      const contextSentence = (sentIdx !== null && window._currentPlayerLesson?.sentences?.[sentIdx]?.en) || '';
+
       const exprAttr = el.getAttribute('data-expr');
       if (exprAttr) {
-        inspectExpression(exprAttr);
+        inspectExpression(exprAttr, contextSentence);
         return;
       }
       const wordAttr = el.getAttribute('data-word');
       if (wordAttr) {
-        inspectWord(wordAttr);
+        inspectWord(wordAttr, contextSentence);
       }
     }
 
-    function lookupWordInAllLessons(word) {
-      const lower = word.toLowerCase();
-      const base = lower.replace(/['’]s$/, '');
+    function directDictLookup(key) {
+      if (!key) return null;
       const current = window._currentPlayerLesson;
-      if (current?.words?.[lower]) return current.words[lower];
-      if (current?.words?.[base]) return current.words[base];
+      if (current?.words?.[key]) return current.words[key];
+      if (state.wordCache?.[key]) return state.wordCache[key];
       for (const les of state.lessons) {
-        if (les?.words?.[lower]) return les.words[lower];
-        if (les?.words?.[base]) return les.words[base];
+        if (les?.words?.[key]) return les.words[key];
       }
+      if (CORE_EN_DICT[key]) return CORE_EN_DICT[key];
       return null;
     }
 
-    function inspectWord(encodedWord) {
+    /**
+     * Busca inteligente offline (0 ms): reconhece possessivos ('s), plurais (-s, -es, -ies),
+     * conjugações verbais (-ed, -ing) e consulta o cache global + dicionário de todas as lições.
+     */
+    function lookupWordInAllLessons(word) {
+      const lower = String(word || '').trim().toLowerCase().replace(/’/g, "'");
+      if (!lower) return null;
+
+      const exact = directDictLookup(lower);
+      if (exact) return exact;
+
+      if (lower.endsWith("'s") || lower.endsWith("s'")) {
+        const stem = lower.replace(/'s$/, '').replace(/'$/, '');
+        const baseInfo = lookupWordInAllLessons(stem);
+        if (baseInfo) {
+          return {
+            pt: `do(a) ${baseInfo.pt}`,
+            phon: baseInfo.phon ? `${baseInfo.phon}z` : '',
+            ipa: baseInfo.ipa || '',
+            note: `Forma possessiva de '${stem}'. ${baseInfo.note || ''}`.trim()
+          };
+        }
+      }
+
+      const candidates = [];
+      if (lower.endsWith('ies') && lower.length > 4) candidates.push(lower.slice(0, -3) + 'y');
+      if (lower.endsWith('es') && lower.length > 3) candidates.push(lower.slice(0, -2));
+      if (lower.endsWith('s') && lower.length > 3 && !lower.endsWith('ss')) candidates.push(lower.slice(0, -1));
+      if (lower.endsWith('ied') && lower.length > 4) candidates.push(lower.slice(0, -3) + 'y');
+      if (lower.endsWith('ed') && lower.length > 4) {
+        candidates.push(lower.slice(0, -2));
+        candidates.push(lower.slice(0, -1));
+      }
+      if (lower.endsWith('ing') && lower.length > 5) {
+        const stem = lower.slice(0, -3);
+        candidates.push(stem);
+        candidates.push(stem + 'e');
+        if (stem.length > 2 && stem[stem.length - 1] === stem[stem.length - 2]) {
+          candidates.push(stem.slice(0, -1));
+        }
+      }
+
+      for (const cand of candidates) {
+        const found = directDictLookup(cand);
+        if (found) {
+          return {
+            pt: found.pt,
+            phon: found.phon || '',
+            ipa: found.ipa || '',
+            note: `Flexão de '${cand}'. ${found.note || ''}`.trim()
+          };
+        }
+      }
+
+      return null;
+    }
+
+    function inspectWord(encodedWord, contextSentence = '') {
       const word = decodeURIComponent(encodedWord);
       const info = lookupWordInAllLessons(word);
+      const canUseAI = hasCloudBackend() || !!(state.customApiKey && state.customApiKey.trim());
+      const shouldAutoExplain = !info && canUseAI;
+
       openInspector({
         type: 'Palavra',
         term: word,
@@ -2744,12 +3276,20 @@
         phon: info?.phon || '',
         ipa: info?.ipa || '',
         note: info?.note || '',
-        missingDict: !info
+        contextSentence: contextSentence || '',
+        missingDict: !info,
+        loadingAI: shouldAutoExplain
       });
+
       speakText(word, state.audio.rate, 'en-US', null, 'insp-auto');
+
+      // Se a palavra não existir localmente e a IA estiver disponível, traduz automaticamente no contexto da frase
+      if (shouldAutoExplain) {
+        explainInspectedWithAI(true);
+      }
     }
 
-    function inspectExpression(encodedJson) {
+    function inspectExpression(encodedJson, contextSentence = '') {
       try {
         const expr = JSON.parse(decodeURIComponent(encodedJson));
         openInspector({
@@ -2759,7 +3299,9 @@
           phon: expr.phon || '',
           ipa: expr.ipa || '',
           note: expr.note || '',
-          missingDict: false
+          contextSentence: contextSentence || '',
+          missingDict: false,
+          loadingAI: false
         });
         speakText(expr.text, state.audio.rate, 'en-US', null, 'insp-auto');
       } catch (e) {}
@@ -2818,40 +3360,127 @@
       }
     }
 
-    async function explainInspectedWithAI() {
+    async function explainInspectedWithAI(isAuto = false) {
       const item = state.studyUI.inspectedItem;
       if (!item) return;
-      const btn = document.getElementById('inspectorAiBtn');
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = '⏳ Explicando com IA...';
-      }
+      const targetTerm = item.term;
+
+      item.loadingAI = true;
+      refreshInspectorUI(false);
+
       try {
-        const prompt = `Explique a palavra/expressão médica em inglês "${item.term}" para um médico brasileiro estudando para o USMLE. Responda APENAS em JSON válido com as chaves: "pt" (tradução clara PT-BR), "phon" (guia fonético simplificado para brasileiros com MAIÚSCULAS na sílaba tônica), "ipa" (transcrição IPA americana), "note" (dica curta de pronúncia ou uso clínico).`;
+        const ctxLine = item.contextSentence
+          ? `\nFrase onde o termo aparece (use este sentido exato): "${item.contextSentence}"`
+          : '';
+        const prompt = `Explique a palavra/expressão médica em inglês "${targetTerm}" para um médico brasileiro estudando para o USMLE.${ctxLine}
+Responda APENAS em JSON válido com as chaves: "pt" (tradução clara PT-BR no contexto), "phon" (guia fonético simplificado para brasileiros com MAIÚSCULAS na sílaba tônica), "ipa" (transcrição IPA americana), "note" (dica curta e prática de pronúncia ou uso clínico).`;
+
         const res = await callGeminiAPI({
           contents: [{ parts: [{ text: prompt }] }],
           generationConfig: { responseMimeType: 'application/json' }
         });
         const data = parseGeminiJson(res?.candidates?.[0]?.content?.parts?.[0]?.text);
-        item.pt = data.pt || item.pt;
-        item.phon = data.phon || item.phon;
-        item.ipa = data.ipa || item.ipa;
-        item.note = data.note || item.note;
-        item.missingDict = false;
 
+        const resolved = {
+          pt: data.pt || item.pt || '',
+          phon: data.phon || item.phon || '',
+          ipa: data.ipa || item.ipa || '',
+          note: data.note || item.note || ''
+        };
+
+        // Salva no cache global e na lição atual (para abrir instantaneamente em 0 ms nas próximas vezes)
+        saveWordToGlobalCache(targetTerm, resolved);
         const lesson = window._currentPlayerLesson;
         if (lesson) {
           if (!lesson.words) lesson.words = {};
-          lesson.words[item.term.toLowerCase()] = {
-            pt: item.pt, phon: item.phon, ipa: item.ipa, note: item.note
-          };
+          lesson.words[targetTerm.toLowerCase()] = resolved;
           saveState();
         }
-        refreshInspectorUI(true);
-        showToast(`"${item.term}" explicada e salva!`);
+
+        if (state.studyUI.inspectedItem && normalizeKey(state.studyUI.inspectedItem.term) === normalizeKey(targetTerm)) {
+          Object.assign(state.studyUI.inspectedItem, resolved, { missingDict: false, loadingAI: false });
+          refreshInspectorUI(true);
+        }
+
+        if (!isAuto) showToast(`"${targetTerm}" explicada e salva!`);
       } catch (err) {
+        if (state.studyUI.inspectedItem && normalizeKey(state.studyUI.inspectedItem.term) === normalizeKey(targetTerm)) {
+          state.studyUI.inspectedItem.loadingAI = false;
+          refreshInspectorUI(false);
+        }
         showToast('Erro ao consultar IA: ' + err.message, 'error');
-        refreshInspectorUI(false);
+      }
+    }
+
+    /**
+     * Completa em 1 única chamada de IA todas as palavras faltantes da lição atual.
+     */
+    async function enrichLessonDictionaryWithAI() {
+      const lesson = window._currentPlayerLesson;
+      if (!lesson?.sentences?.length) return;
+
+      const missingSet = new Set();
+      for (const s of lesson.sentences) {
+        const matches = String(s.en || '').match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g) || [];
+        for (const raw of matches) {
+          const clean = raw.replace(/’/g, "'").toLowerCase();
+          if (clean.length <= 1) continue;
+          if (!lookupWordInAllLessons(clean)) missingSet.add(clean);
+        }
+      }
+
+      const missingList = Array.from(missingSet).slice(0, 45);
+      if (missingList.length === 0) {
+        showToast('Todas as palavras desta lição já estão traduzidas localmente!');
+        return;
+      }
+
+      const btn = document.getElementById('enrichLessonBtn');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = `⏳ Traduzindo ${missingList.length}...`;
+      }
+
+      try {
+        const prompt = `Você é tutor de inglês médico (USMLE) para médicos brasileiros.
+Traduza e forneça guia fonético americano (en-US) para as palavras abaixo no contexto da lição "${lesson.title}":
+Palavras: ${missingList.join(', ')}
+
+Responda APENAS em JSON válido como um objeto onde cada chave é exatamente a palavra em minúsculas:
+{
+  "palavra": { "pt": "tradução clara PT-BR", "phon": "guia fonético com MAIÚSCULAS na tônica", "ipa": "/.../", "note": "dica curta se houver armadilha" }
+}`;
+        const res = await callGeminiAPI({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { responseMimeType: 'application/json' }
+        });
+        const dict = parseGeminiJson(res?.candidates?.[0]?.content?.parts?.[0]?.text);
+        if (!lesson.words) lesson.words = {};
+
+        let added = 0;
+        for (const [k, v] of Object.entries(dict || {})) {
+          if (!v || !v.pt) continue;
+          const cleanKey = k.trim().toLowerCase().replace(/’/g, "'");
+          const entry = {
+            pt: String(v.pt || '').trim(),
+            phon: String(v.phon || '').trim(),
+            ipa: String(v.ipa || '').trim(),
+            note: String(v.note || '').trim()
+          };
+          lesson.words[cleanKey] = entry;
+          saveWordToGlobalCache(cleanKey, entry);
+          added++;
+        }
+
+        saveState();
+        showToast(`${added} palavras salvas no dicionário desta lição!`);
+        if (state.page === 'study' || state.page === 'lab') renderCurrentPage();
+      } catch (err) {
+        showToast('Erro ao completar dicionário: ' + err.message, 'error');
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = '✨ Dicionário';
+        }
       }
     }
 
@@ -2918,12 +3547,14 @@
                   <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-brand-50 text-brand-700">${escapeHtml(item.type)}</span>
                   <h4 class="text-sm font-bold text-slate-900 truncate">${escapeHtml(item.term)}</h4>
                 </div>
-                <p class="text-xs font-semibold text-brand-700 mt-0.5">${escapeHtml(item.pt || 'Sem tradução local — clique em ✨')}</p>
+                <p class="text-xs font-semibold text-brand-700 mt-0.5">
+                  ${item.loadingAI ? '⏳ Traduzindo com IA no contexto...' : escapeHtml(item.pt || 'Sem tradução local — toque em ✨')}
+                </p>
               </div>
               <div class="flex items-center gap-1 shrink-0">
                 <button data-speech-id="insp-mob" data-play-label="▶" data-stop-label="⏹" onclick="toggleSpeak('insp-mob', decodeURIComponent('${encTerm}'), 0.65)" title="Ouvir / Parar" class="p-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">▶</button>
                 <button onclick="openCoach(decodeURIComponent('${encTerm}'), decodeURIComponent('${encPhon}'))" title="Praticar fala" class="p-1.5 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold">🎙</button>
-                <button id="inspectorAiBtn" onclick="explainInspectedWithAI()" title="Explicar com IA" class="p-1.5 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">✨</button>
+                <button id="inspectorAiBtn" ${item.loadingAI ? 'disabled' : ''} onclick="explainInspectedWithAI(false)" title="Explicar / Aprofundar com IA" class="p-1.5 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">${item.loadingAI ? '⏳' : '✨'}</button>
                 <button onclick="closeInspector()" title="Minimizar" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 text-xs font-bold">✕</button>
               </div>
             </div>
@@ -2933,6 +3564,7 @@
                 ${item.ipa ? `<span class="font-mono text-slate-400 ml-1.5">${escapeHtml(item.ipa)}</span>` : ''}
               </p>
             ` : ''}
+            ${item.note ? `<p class="text-[11px] text-amber-800 bg-amber-50/70 rounded-lg px-2.5 py-1 leading-snug">💡 ${escapeHtml(item.note)}</p>` : ''}
           </div>
         `;
       }
@@ -2951,7 +3583,7 @@
           <div class="space-y-2.5">
             <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
               <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-0.5">Tradução (PT-BR)</span>
-              <p class="text-sm font-semibold text-slate-800">${escapeHtml(item.pt || 'Ainda não cadastrada neste dicionário.')}</p>
+              <p class="text-sm font-semibold text-slate-800">${item.loadingAI ? '⏳ Consultando IA no contexto da frase...' : escapeHtml(item.pt || 'Ainda não cadastrada neste dicionário.')}</p>
             </div>
 
             ${item.phon ? `
@@ -2976,8 +3608,8 @@
             <button onclick="saveInspectedToVocab()" class="py-2 px-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 font-semibold text-xs transition">⭐ Salvar Expressão</button>
           </div>
 
-          <button id="inspectorAiBtn" onclick="explainInspectedWithAI()" class="w-full py-2 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 font-semibold text-xs transition">
-            ✨ ${item.missingDict ? 'Traduzir & Explicar com IA' : 'Aprofundar Explicação com IA'}
+          <button id="inspectorAiBtn" ${item.loadingAI ? 'disabled' : ''} onclick="explainInspectedWithAI(false)" class="w-full py-2 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 font-semibold text-xs transition">
+            ${item.loadingAI ? '⏳ Explicando com IA...' : `✨ ${item.missingDict ? 'Traduzir & Explicar com IA' : 'Aprofundar Explicação com IA'}`}
           </button>
 
           ${recentChips}
@@ -2985,6 +3617,10 @@
       `;
     }
 
+    /**
+     * Modo Audiolivro: lê todas as frases em sequência e pré-carrega a próxima frase
+     * em segundo plano na Voz Nativa Neural para eliminar pausas entre cartões.
+     */
     function playAllSentences() {
       const lesson = window._currentPlayerLesson;
       if (!lesson?.sentences?.length) return;
@@ -3004,10 +3640,14 @@
           if (state.page === 'study' || state.page === 'lab') renderCurrentPage();
           return;
         }
+        // Pré-carrega a próxima frase silenciosamente enquanto a atual está tocando
+        if (state.audio.ttsEngine !== 'browser' && lesson.sentences[idx + 1]?.en) {
+          fetchNeuralTtsBlobUrl(lesson.sentences[idx + 1].en, 'en-US').catch(() => {});
+        }
         speakText(lesson.sentences[idx].en, state.audio.rate, 'en-US', () => {
           idx++;
           if (state.audio.isPlayingAll) {
-            state.audio.shadowingTimer = setTimeout(next, 1200);
+            state.audio.shadowingTimer = setTimeout(next, 900);
           }
         }, `sent-${idx}`);
       }
@@ -3069,6 +3709,9 @@
             </button>
             <button onclick="state.studyUI.showPt=!state.studyUI.showPt; renderCurrentPage();" class="px-2.5 py-1.5 rounded-xl border text-[11px] font-semibold transition ${state.studyUI.showPt ? 'bg-brand-50 border-brand-200 text-brand-700' : 'bg-white border-slate-200 text-slate-500'}">
               Tradução
+            </button>
+            <button id="enrichLessonBtn" onclick="enrichLessonDictionaryWithAI()" title="Traduz de uma vez todas as palavras desta lição que ainda não estão no dicionário" class="px-2.5 py-1.5 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold transition">
+              ✨ Dicionário
             </button>
           </div>
         </div>
@@ -3153,7 +3796,7 @@
                   <h1 class="text-xl sm:text-2xl font-bold text-slate-900 leading-tight">${escapeHtml(lesson.title)}</h1>
                 </div>
               </div>
-              <p class="text-xs text-slate-500 sm:text-right">Clique em qualquer palavra — a explicação abre ao lado sem bloquear a lição.</p>
+              <p class="text-xs text-slate-500 sm:text-right">Clique em qualquer palavra — tradução instantânea ao lado sem bloquear a lição.</p>
             </div>
           ` : ''}
 
@@ -3186,8 +3829,9 @@
       return renderLessonPlayer(lesson, false);
     }
 
+    /* ====== FIM DA PARTE 3 DE 5 — COLE A PARTE 4 LOGO ABAIXO ====== */
     /* ============================================================================
-       8. PRONUNCIATION COACH (GRAVAÇÃO + ONDA SONORA + AVALIAÇÃO COM IA)
+       8. PRONUNCIATION COACH (GRAVAÇÃO + ONDA SONORA + AVALIAÇÃO MULTIMODAL)
        ============================================================================ */
     let coachTargetText = '';
     let coachMediaRecorder = null;
@@ -3203,6 +3847,7 @@
     let coachFinalTranscript = '';
 
     function openCoach(enText, phonText = '') {
+      unlockIosAudioOnce();
       stopAllAudio();
       coachTargetText = enText;
       coachFinalTranscript = '';
@@ -3217,6 +3862,11 @@
       document.getElementById('coachRecordBtnText').textContent = 'Gravar Minha Voz';
       document.getElementById('coachModalBackdrop').classList.remove('hidden');
       updateAudioButtonsUI();
+
+      // Pré-carrega o áudio nativo neural do trecho alvo em segundo plano para tocar sem atraso
+      if (state.audio.ttsEngine !== 'browser' && enText) {
+        fetchNeuralTtsBlobUrl(enText, 'en-US').catch(() => {});
+      }
     }
 
     function closeCoach() {
@@ -4327,6 +4977,7 @@ Responda APENAS em JSON válido neste formato:
     }
 
     function startConversationSession() {
+      unlockIosAudioOnce();
       const sc = getScenarioMeta();
       stopConvListening(true);
       stopAllAudio();
@@ -4349,7 +5000,6 @@ Responda APENAS em JSON válido neste formato:
       renderCurrentPage();
       updateDrivingOverlayUI();
 
-      // Dr. Alex fala a abertura e automaticamente abre o microfone se Mãos-Livres ou Modo Direção estiverem ativos
       speakText(state.conversation.lastAvatarEn, state.conversation.rate, 'en-US', () => {
         state.conversation.status = 'idle';
         if (state.page === 'conversation') renderCurrentPage();
@@ -4399,6 +5049,7 @@ Responda APENAS em JSON válido neste formato:
 
     function repeatLastAvatarDriving() {
       if (!state.conversation.lastAvatarEn) return;
+      unlockIosAudioOnce();
       stopConvListening(true);
       stopAllAudio();
       state.conversation.isPaused = false;
@@ -4416,6 +5067,7 @@ Responda APENAS em JSON válido neste formato:
     }
 
     function toggleDrivingMode(open) {
+      unlockIosAudioOnce();
       state.conversation.drivingMode = !!open;
       const el = document.getElementById('drivingOverlay');
       if (el) el.classList.toggle('hidden', !open);
@@ -4656,6 +5308,7 @@ Responda APENAS em JSON válido neste formato:
     }
 
     function triggerConvSpeakNow() {
+      unlockIosAudioOnce();
       if (state.conversation.status === 'listening' && convRecognition) {
         try { convRecognition.stop(); } catch (e) {}
         return;
@@ -4759,6 +5412,7 @@ Responda APENAS em JSON válido neste formato:
     }
 
     function sendTypedConversationMessage() {
+      unlockIosAudioOnce();
       const input = document.getElementById('convTextInput');
       const txt = (input?.value || '').trim();
       if (!txt) return;
@@ -4799,6 +5453,11 @@ Responda APENAS em JSON válido:
 }`;
     }
 
+    /**
+     * Orquestra a fala do Dr. Alex (com Voz Nativa Neural ou Offline):
+     * - Quando há correção em PT-BR, já pré-carrega o áudio da resposta em EN-US em segundo plano
+     *   enquanto a dica em Português toca, garantindo transição instantânea no Modo Direção!
+     */
     function handleAvatarTurnSpeech(data, msgIdx) {
       const wantVoiceCorrection = (state.conversation.correctionMode === 'bilingual_voice' || state.conversation.drivingMode)
         && state.conversation.correctionMode !== 'immersion'
@@ -4826,12 +5485,16 @@ Responda APENAS em JSON válido:
       };
 
       if (wantVoiceCorrection) {
+        // Pré-carrega a resposta em inglês em paralelo enquanto o feedback em PT-BR é reproduzido
+        if (state.audio.ttsEngine !== 'browser' && data.replyEn) {
+          fetchNeuralTtsBlobUrl(data.replyEn, 'en-US').catch(() => {});
+        }
         state.conversation.status = 'speaking_pt';
         if (state.page === 'conversation') renderCurrentPage();
         updateDrivingOverlayUI();
         speakText(data.ptFeedback, 1.0, 'pt-BR', () => {
           if (state.conversation.isPaused) return;
-          setTimeout(speakEnglishReply, 300);
+          setTimeout(speakEnglishReply, 250);
         }, `conv-fb-${msgIdx}`);
       } else {
         speakEnglishReply();
@@ -4997,7 +5660,7 @@ Responda APENAS em JSON válido:
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
               <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Conversação com Dr. Alex</h1>
-              <p class="text-sm text-slate-500 mt-1">Conversa contínua mãos-livres com correção em Português (BR), cenários próprios e modo espontâneo.</p>
+              <p class="text-sm text-slate-500 mt-1">Conversa contínua mãos-livres com voz neural, correção em Português (BR) e cenários próprios.</p>
             </div>
             <div class="flex flex-wrap gap-2">
               <button onclick="openScenarioModal()" class="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition">+ Criar Cenário</button>
@@ -5202,10 +5865,10 @@ Responda APENAS em JSON válido:
       `;
     }
 
-    /* ====== FIM DA PARTE 4 DE 5 (index.html 3/4) — COLE A PARTE 5 LOGO ABAIXO ====== */
+    /* ====== FIM DA PARTE 4 DE 5 — COLE A PARTE 5 LOGO ABAIXO ====== */
     /* ============================================================================
        12. PÁGINA 6: IMPORTADOR UNIVERSAL (DOCS, SLIDES, PDF, WORD, PPTX, IMAGENS)
-           + CONEXÃO PLANILHA + CONFIGURAÇÕES + RESET TOTAL
+           + VOZ NATIVA NEURAL + PLANILHA + CONFIGURAÇÕES + RESET TOTAL
        ============================================================================ */
 
     /**
@@ -5235,7 +5898,7 @@ Responda APENAS em JSON válido:
      */
     async function extractOfficeFileClient(file, isPresentation) {
       if (typeof JSZip === 'undefined') {
-        throw new Error('Biblioteca JSZip indisponível. Verifique sua conexão com a internet e recarregue a página.');
+        throw new Error('Biblioteca JSZip indisponível. Verifique sua conexão e recarregue a página.');
       }
       const buffer = await file.arrayBuffer();
       const zip = await JSZip.loadAsync(buffer);
@@ -5253,7 +5916,7 @@ Responda APENAS em JSON válido:
           const xml = await item.entry.async('string');
           let slideTxt = stripClientXmlToText(xml);
 
-          // Tenta incluir notas do apresentador do slide, caso existam
+          // Inclui notas do apresentador quando disponíveis
           const noteEntry = zip.file(`ppt/notesSlides/notesSlide${item.num}.xml`);
           if (noteEntry) {
             const noteXml = await noteEntry.async('string');
@@ -5266,7 +5929,7 @@ Responda APENAS em JSON válido:
           }
         }
 
-        // Suporte a apresentações LibreOffice / Google Slides exportadas em .odp
+        // Suporte a apresentações .odp (LibreOffice / Google Slides exportado)
         if (chunks.length === 0 && zip.file('content.xml')) {
           const xml = await zip.file('content.xml').async('string');
           const txt = stripClientXmlToText(xml);
@@ -5351,7 +6014,7 @@ Responda APENAS em JSON válido:
     }
 
     /**
-     * Processa arquivos locais selecionados, arrastados ou colados (PDF, Word, PowerPoint, ODT/ODP, Texto, JSON e Imagens).
+     * Processa arquivos locais selecionados, arrastados ou colados (PDF, Word, PowerPoint, ODT/ODP, TXT/MD/HTML, JSON e Imagens).
      */
     async function handleUniversalFiles(fileList) {
       const files = Array.from(fileList || []);
@@ -5369,7 +6032,7 @@ Responda APENAS em JSON válido:
         const mime = (file.type || '').toLowerCase();
 
         try {
-          // 1) Pacote JSON de lição já pronta
+          // 1) Pacote JSON de lição pronta
           if (lowerName.endsWith('.json') || mime === 'application/json') {
             const rawJson = await readFileAsText(file);
             const parsed = JSON.parse(rawJson);
@@ -5391,10 +6054,10 @@ Responda APENAS em JSON válido:
             }
           }
 
-          // 2) PDF (enviado em base64 para leitura multimodal nativa pelo Gemini — funciona até com PDF escaneado!)
+          // 2) PDF (leitura multimodal nativa pelo Gemini — funciona inclusive em PDFs escaneados)
           if (mime === 'application/pdf' || lowerName.endsWith('.pdf')) {
             if (file.size > MAX_PDF_BYTES) {
-              showToast(`"${name}" excede o limite de ${Math.round(MAX_PDF_BYTES / (1024 * 1024))} MB. Divida o PDF ou informe uma chave Gemini direta em Config.`, 'error');
+              showToast(`"${name}" excede o limite de ${Math.round(MAX_PDF_BYTES / (1024 * 1024))} MB. Divida o PDF ou configure sua chave Gemini direta.`, 'error');
               continue;
             }
             const dataUrl = await readFileAsDataUrl(file);
@@ -5476,7 +6139,7 @@ Responda APENAS em JSON válido:
             continue;
           }
 
-          // 6) Arquivos de texto puro, Markdown, CSV, HTML
+          // 6) Arquivos de texto puro, Markdown, CSV, HTML, RTF
           if (mime.startsWith('text/') || /\.(txt|md|csv|html?|rtf)$/i.test(lowerName)) {
             let rawTxt = await readFileAsText(file);
             if (/\.(html?)$/i.test(lowerName)) rawTxt = stripClientXmlToText(rawTxt);
@@ -5509,7 +6172,7 @@ Responda APENAS em JSON válido:
       }
 
       if (addedCount > 0) {
-        showToast(`${addedCount} arquivo(s) pronto(s)! Clique em "Criar Lição(ões) com IA" para gerar.`);
+        showToast(`${addedCount} arquivo(s) pronto(s)! Clique em "Ler Conteúdo e Criar Lição(ões) com IA".`);
         if (state.page === 'settings') renderCurrentPage();
       }
     }
@@ -5533,7 +6196,7 @@ Responda APENAS em JSON válido:
         return showToast('Cole um link do Google Docs, Google Slides ou Google Drive primeiro.', 'error');
       }
       if (!hasCloudBackend()) {
-        return showToast('Conecte a URL da sua Planilha Google (Código.gs) logo abaixo em "Banco de Dados" para ler links do Google Docs/Slides.', 'error');
+        return showToast('Conecte a URL /exec da sua Planilha Google logo abaixo para ler links do Google Docs/Slides.', 'error');
       }
 
       const btn = document.getElementById('googleLinkFetchBtn');
@@ -5641,7 +6304,7 @@ REGRAS:
 3. ${defaultNameHint ? `Use como referência de título base: "${defaultNameHint}".` : 'Crie títulos claros e objetivos em português do Brasil.'}
 4. ${tagHint ? `Use exatamente esta especialidade/área médica no campo "tag": "${tagHint}".` : 'Identifique automaticamente a especialidade médica em PT-BR (ex.: Neuroembriologia, Cardiologia, Nefrologia, Clínica Médica, Radiologia) para o campo "tag".'}
 5. Para CADA frase, forneça:
-   - "en": frase completa e natural em inglês americano
+   - "en": frase completa e natural em inglês americano (use aspas simples se precisar citar algo dentro da frase)
    - "pt": tradução fiel em português do Brasil
    - "phon": guia fonético simplificado para brasileiros (MAIÚSCULAS na sílaba tônica, "â" para schwa, "r" caipira)
    - "expressions": 1 a 4 verbos, phrasal verbs, conectores ou colocações médicas que aparecem EXATAMENTE dentro de "en", com { "text", "pt", "phon", "ipa", "note" }
@@ -5813,12 +6476,13 @@ ${textBlocks.length > 0 ? '\nCONTEÚDO EXTRAÍDO DOS DOCUMENTOS:\n' + textBlocks
 
     async function saveApiKeyConfig(val) {
       const cleaned = (val || '').trim();
+      try { localStorage.removeItem(WORKING_MODEL_STORAGE); } catch (e) {}
+
       if (hasCloudBackend()) {
         try {
           const res = await callBackendAction('saveApiKey', { apiKey: cleaned });
           if (res && res.ok) {
             state.hasServerApiKey = !!res.hasServerApiKey;
-            // Também mantém cópia opcional no navegador se usuário estiver fora do Apps Script para acelerar PDFs grandes
             if (!IS_GAS && cleaned) {
               state.customApiKey = cleaned;
               try { localStorage.setItem(CUSTOM_API_KEY_STORAGE, cleaned); } catch (e) {}
@@ -5850,12 +6514,13 @@ ${textBlocks.length > 0 ? '\nCONTEÚDO EXTRAÍDO DOS DOCUMENTOS:\n' + textBlocks
       const enVoices = availableVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
       const ptVoices = availableVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith('pt'));
       const cloudReady = hasCloudBackend();
+      const isNeural = state.audio.ttsEngine !== 'browser';
 
       return `
         <div class="space-y-6 animate-fade max-w-4xl mx-auto">
           <div>
             <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Importar Materiais & Configurações</h1>
-            <p class="text-sm text-slate-500 mt-1">Importe Google Docs, Google Slides, PDF, Word, PowerPoint, imagens ou textos para criar lições automaticamente com IA.</p>
+            <p class="text-sm text-slate-500 mt-1">Importe Google Docs, Google Slides, PDF, Word, PowerPoint, imagens ou escolha sua Voz Nativa Neural de estúdio.</p>
           </div>
 
           <!-- 1. IMPORTADOR UNIVERSAL DE DOCUMENTOS & LINKS GOOGLE -->
@@ -5868,7 +6533,6 @@ ${textBlocks.length > 0 ? '\nCONTEÚDO EXTRAÍDO DOS DOCUMENTOS:\n' + textBlocks
               </div>
             </div>
 
-            <!-- Destino, Título e Área -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label class="text-[11px] font-semibold text-slate-500 block mb-1">Guia / Subguia de destino</label>
@@ -5899,10 +6563,10 @@ ${textBlocks.length > 0 ? '\nCONTEÚDO EXTRAÍDO DOS DOCUMENTOS:\n' + textBlocks
                   📥 Ler Link Google
                 </button>
               </div>
-              <p class="text-[11px] text-slate-500">Lê todas as guias de um Google Docs, todos os slides + notas de um Google Slides ou PDFs/Word salvos na sua conta do Google Drive.</p>
+              <p class="text-[11px] text-slate-500">Lê todas as guias de um Google Docs, todos os slides + notas de um Google Slides ou PDFs/Word salvos no seu Google Drive.</p>
             </div>
 
-            <!-- Zona Drag & Drop / Upload Local de Arquivos -->
+            <!-- Zona Drag & Drop / Upload Local -->
             <div id="universalDropZone"
                  ondragover="event.preventDefault(); this.classList.add('dropzone-over');"
                  ondragleave="this.classList.remove('dropzone-over');"
@@ -5921,7 +6585,6 @@ ${textBlocks.length > 0 ? '\nCONTEÚDO EXTRAÍDO DOS DOCUMENTOS:\n' + textBlocks
               </div>
             </div>
 
-            <!-- Lista de Anexos Prontos para Virar Lição -->
             ${state.pendingAttachments.length > 0 ? `
               <div class="space-y-2 pt-1 animate-fade">
                 <div class="flex items-center justify-between">
@@ -5955,10 +6618,8 @@ ${textBlocks.length > 0 ? '\nCONTEÚDO EXTRAÍDO DOS DOCUMENTOS:\n' + textBlocks
               </div>
             ` : ''}
 
-            <!-- Texto livre ou instruções extras -->
             <textarea id="aiLessonRawText" rows="3" placeholder="Opcional: cole texto médico em inglês/português diretamente aqui ou digite uma instrução extra (ex: 'foque nas complicações clínicas')..." class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl p-3 focus:outline-none focus:border-brand-500"></textarea>
 
-            <!-- Opções de Divisão e Idioma + Botão Gerar -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-100">
               <div class="flex flex-wrap items-center gap-2 text-xs">
                 <select onchange="state.importOptions.splitMode=this.value" title="Como dividir materiais grandes" class="text-xs bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 font-semibold text-slate-700">
@@ -5978,7 +6639,70 @@ ${textBlocks.length > 0 ? '\nCONTEÚDO EXTRAÍDO DOS DOCUMENTOS:\n' + textBlocks
             <p id="universalImportStatus" class="text-xs text-brand-700 font-medium"></p>
           </div>
 
-          <!-- 2. CONEXÃO COM A PLANILHA GOOGLE (BANCO DE DADOS NA NUVEM) -->
+          <!-- 2. VOZ NATIVA NEURAL DE ESTÚDIO (GEMINI 3.8 TTS) & VOZ OFFLINE -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 class="text-base font-bold text-slate-900">🎙️ Voz Nativa Natural (Estúdio Neural IA vs. Offline)</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Use a Voz Nativa Neural (Gemini 3.8 TTS) com sotaque americano realista e cache instantâneo, ou alterne para a voz offline do aparelho.</p>
+              </div>
+              <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200 self-start sm:self-auto shrink-0">
+                <button type="button" onclick="state.audio.ttsEngine='ai_neural'; saveState(); renderCurrentPage();" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${isNeural ? 'bg-brand-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'}">✨ Nativa Neural IA</button>
+                <button type="button" onclick="state.audio.ttsEngine='browser'; saveState(); renderCurrentPage();" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${!isNeural ? 'bg-brand-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'}">💻 Offline (Aparelho)</button>
+              </div>
+            </div>
+
+            ${isNeural ? `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-brand-50/60 border border-brand-200">
+                <div>
+                  <label class="text-[11px] font-semibold text-slate-600 block mb-1">Voz Estúdio Inglês (en-US)</label>
+                  <div class="flex gap-1.5">
+                    <select onchange="state.audio.aiVoiceEn=this.value; saveState();" class="flex-1 text-xs bg-white border border-slate-200 rounded-xl px-3 py-2">
+                      ${AI_STUDIO_VOICES.map(v => `<option value="${v.id}" ${(state.audio.aiVoiceEn || 'Charon') === v.id ? 'selected' : ''}>${escapeHtml(v.label)}</option>`).join('')}
+                    </select>
+                    <button type="button" data-speech-id="test-voice-en-US" data-play-label="▶" data-stop-label="⏹" onclick="testSelectedVoice('en-US')" title="Testar voz em inglês" class="px-3 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shrink-0">▶</button>
+                  </div>
+                </div>
+                <div>
+                  <label class="text-[11px] font-semibold text-slate-600 block mb-1">Voz Estúdio Português (pt-BR)</label>
+                  <div class="flex gap-1.5">
+                    <select onchange="state.audio.aiVoicePt=this.value; saveState();" class="flex-1 text-xs bg-white border border-slate-200 rounded-xl px-3 py-2">
+                      ${AI_STUDIO_VOICES.map(v => `<option value="${v.id}" ${(state.audio.aiVoicePt || 'Sulafat') === v.id ? 'selected' : ''}>${escapeHtml(v.label)}</option>`).join('')}
+                    </select>
+                    <button type="button" data-speech-id="test-voice-pt-BR" data-play-label="▶" data-stop-label="⏹" onclick="testSelectedVoice('pt-BR')" title="Testar voz em português" class="px-3 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shrink-0">▶</button>
+                  </div>
+                </div>
+                <p class="sm:col-span-2 text-[11px] text-slate-500">
+                  💡 A 1ª reprodução gera o áudio nativo (~1s) e guarda em cache para repetir e fazer <strong>Shadowing</strong> em 0 ms. Se ficar sem internet, cai automaticamente para a voz do aparelho.
+                </p>
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                <div>
+                  <label class="text-[11px] font-semibold text-slate-500 block mb-1">Voz do Dispositivo — Inglês (en-US)</label>
+                  <div class="flex gap-1.5">
+                    <select onchange="state.audio.voiceName=this.value; saveState();" class="flex-1 text-xs bg-white border border-slate-200 rounded-xl px-3 py-2">
+                      <option value="">Automática (Melhor en-US)</option>
+                      ${enVoices.map(v => `<option value="${escapeHtml(v.name)}" ${state.audio.voiceName === v.name ? 'selected' : ''}>${escapeHtml(v.name)} (${v.lang})</option>`).join('')}
+                    </select>
+                    <button type="button" data-speech-id="test-voice-en-US" data-play-label="▶" data-stop-label="⏹" onclick="testSelectedVoice('en-US')" title="Testar voz" class="px-3 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold shrink-0">▶</button>
+                  </div>
+                </div>
+                <div>
+                  <label class="text-[11px] font-semibold text-slate-500 block mb-1">Voz do Dispositivo — Português (pt-BR)</label>
+                  <div class="flex gap-1.5">
+                    <select onchange="state.audio.ptVoiceName=this.value; saveState();" class="flex-1 text-xs bg-white border border-slate-200 rounded-xl px-3 py-2">
+                      <option value="">Automática (Melhor pt-BR)</option>
+                      ${ptVoices.map(v => `<option value="${escapeHtml(v.name)}" ${state.audio.ptVoiceName === v.name ? 'selected' : ''}>${escapeHtml(v.name)} (${v.lang})</option>`).join('')}
+                    </select>
+                    <button type="button" data-speech-id="test-voice-pt-BR" data-play-label="▶" data-stop-label="⏹" onclick="testSelectedVoice('pt-BR')" title="Testar voz" class="px-3 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold shrink-0">▶</button>
+                  </div>
+                </div>
+              </div>
+            `}
+          </div>
+
+          <!-- 3. CONEXÃO COM A PLANILHA GOOGLE -->
           <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3.5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
@@ -5986,7 +6710,7 @@ ${textBlocks.length > 0 ? '\nCONTEÚDO EXTRAÍDO DOS DOCUMENTOS:\n' + textBlocks
                 <p class="text-xs text-slate-500 mt-0.5">
                   ${IS_GAS
                     ? 'Rodando diretamente dentro do Google Apps Script. Todas as 6 abas sincronizam automaticamente.'
-                    : 'Cole abaixo a URL do Web App da sua implantação do Código.gs para sincronizar PC e iPhone na sua Planilha Google e liberar leitura de links do Google Docs/Slides.'
+                    : 'Cole abaixo a URL do Web App da sua implantação do Código.gs (/exec) para sincronizar PC e iPhone e usar a Voz Neural com segurança.'
                   }
                 </p>
               </div>
@@ -6009,11 +6733,11 @@ ${textBlocks.length > 0 ? '\nCONTEÚDO EXTRAÍDO DOS DOCUMENTOS:\n' + textBlocks
                   <button type="button" onclick="saveScriptApiUrlConfig('')" class="px-3 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition shrink-0">Desconectar</button>
                 ` : ''}
               </div>
-              <p class="text-[11px] text-slate-400">Dica: No Apps Script, implante como <em>App da Web → Executar como: Eu → Quem pode acessar: Qualquer pessoa</em> e cole aqui o link terminado em <code>/exec</code>.</p>
+              <p class="text-[11px] text-slate-400">No Apps Script: <em>Implantar → Gerenciar implantações → Editar → Nova versão → Quem pode acessar: Qualquer pessoa</em>.</p>
             ` : ''}
           </div>
 
-          <!-- 3. APARÊNCIA (TEMA CLARO / ESCURO) -->
+          <!-- 4. APARÊNCIA (TEMA CLARO / ESCURO) -->
           <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h2 class="text-base font-bold text-slate-900">🎨 Aparência (Tema Claro / Escuro)</h2>
@@ -6032,7 +6756,7 @@ ${textBlocks.length > 0 ? '\nCONTEÚDO EXTRAÍDO DOS DOCUMENTOS:\n' + textBlocks
             </div>
           </div>
 
-          <!-- 4. IMPORTADOR DE PACOTE JSON -->
+          <!-- 5. IMPORTADOR DE PACOTE JSON -->
           <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3">
             <h2 class="text-base font-bold text-slate-900">📦 Importar Pacote JSON de Lição</h2>
             <div>
@@ -6046,29 +6770,12 @@ ${textBlocks.length > 0 ? '\nCONTEÚDO EXTRAÍDO DOS DOCUMENTOS:\n' + textBlocks
             <button type="button" onclick="importLessonJsonText()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">Importar JSON</button>
           </div>
 
-          <!-- 5. VOZES, CHAVE GEMINI API & BACKUP -->
+          <!-- 6. CHAVE API GEMINI & BACKUP -->
           <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
-            <h2 class="text-base font-bold text-slate-900">⚙️ Vozes, Chave API Gemini & Backup</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="text-[11px] font-semibold text-slate-500 block mb-1">Voz Inglês (en-US)</label>
-                <select onchange="state.audio.voiceName=this.value; saveState();" class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
-                  <option value="">Automática (Melhor en-US)</option>
-                  ${enVoices.map(v => `<option value="${escapeHtml(v.name)}" ${state.audio.voiceName === v.name ? 'selected' : ''}>${escapeHtml(v.name)} (${v.lang})</option>`).join('')}
-                </select>
-              </div>
-              <div>
-                <label class="text-[11px] font-semibold text-slate-500 block mb-1">Voz Português (pt-BR)</label>
-                <select onchange="state.audio.ptVoiceName=this.value; saveState();" class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
-                  <option value="">Automática (Melhor pt-BR)</option>
-                  ${ptVoices.map(v => `<option value="${escapeHtml(v.name)}" ${state.audio.ptVoiceName === v.name ? 'selected' : ''}>${escapeHtml(v.name)} (${v.lang})</option>`).join('')}
-                </select>
-              </div>
-            </div>
-
+            <h2 class="text-base font-bold text-slate-900">🔑 Chave API Gemini & Backup</h2>
             <div class="space-y-1.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <label class="text-[11px] font-semibold text-slate-500">Chave API do Gemini (Google AI Studio — para IA, Conversação, Coach e Leitor de PDF/Docs)</label>
+                <label class="text-[11px] font-semibold text-slate-500">Chave do Google AI Studio (alimenta a Voz Neural, Dr. Alex, Tradutor de Palavras e Leitor de PDF/Docs)</label>
                 ${(cloudReady && state.hasServerApiKey)
                   ? '<span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">✅ Chave ativa no servidor</span>'
                   : (state.customApiKey ? '<span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">✅ Chave salva localmente</span>' : '')
@@ -6093,7 +6800,7 @@ ${textBlocks.length > 0 ? '\nCONTEÚDO EXTRAÍDO DOS DOCUMENTOS:\n' + textBlocks
             </div>
           </div>
 
-          <!-- 6. ZONA DE PERIGO: RESETAR TODO O CONTEÚDO -->
+          <!-- 7. ZONA DE PERIGO: RESETAR TODO O CONTEÚDO -->
           <div class="bg-white rounded-2xl border border-rose-200 p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h2 class="text-base font-bold text-rose-700">⚠️ Zona de Perigo — Resetar Todo o Conteúdo</h2>
