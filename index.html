@@ -1863,7 +1863,7 @@
     async function fetchNeuralTtsBlobUrl(text, lang = 'en-US') {
       const isPt = String(lang || 'en-US').toLowerCase().startsWith('pt');
       const voiceName = isPt ? (state.audio.aiVoicePt || 'Sulafat') : (state.audio.aiVoiceEn || 'Charon');
-      const cacheKey = `${voiceName}|${isPt ? 'pt' : 'en'}\vert{}${text}`;
+      const cacheKey = `${voiceName}|${isPt ? 'pt' : 'en'}|${text}`;
       const cached = getCacheEntryUrl(cacheKey);
       if (cached) {
         window._lastTtsMeta = { voice: voiceName, model: 'cache local' };
@@ -2214,7 +2214,7 @@
         updateAudioButtonsUI();
 
         const meta = window._lastTtsMeta || {};
-        showToast(`🎙️ Voz Neural ativa: ${meta.voice \vert{}\vert{} ''} (${meta.model || 'Gemini TTS'})`);
+        showToast(`🎙️ Voz Neural ativa: ${meta.voice || ''} (${meta.model || 'Gemini TTS'})`);
 
         neuralAudioPlayer.src = blobUrl;
         neuralAudioPlayer.playbackRate = Math.max(0.5, Math.min(1.5, state.audio.rate || 0.85));
