@@ -553,7 +553,7 @@
     const AI_TTS_FALLBACK_MODELS = [
       'gemini-3.8-flash-lite-tts',
       'gemini-3.8-flash-tts',
-      'gemini-2.5-flash-tts'
+      'gemini-2.5-flash-preview-tts'
     ];
 
     const AI_STUDIO_VOICES = [
@@ -1863,15 +1863,18 @@
     async function fetchNeuralTtsBlobUrl(text, lang = 'en-US') {
       const isPt = String(lang || 'en-US').toLowerCase().startsWith('pt');
       const voiceName = isPt ? (state.audio.aiVoicePt || 'Sulafat') : (state.audio.aiVoiceEn || 'Charon');
-      const cacheKey = `${voiceName}|${isPt ? 'pt' : 'en'}|${text}`;
+      const cacheKey = `${voiceName}|${isPt ? 'pt' : 'en'}\vert{}${text}`;
       const cached = getCacheEntryUrl(cacheKey);
-      if (cached) return cached;
+      if (cached) {
+        window._lastTtsMeta = { voice: voiceName, model: 'cache local' };
+        return cached;
+      }
 
       const style = isPt
         ? 'Natural, warm, clear Brazilian Portuguese accent'
         : 'Natural, clear, articulate General American English medical pronunciation';
 
-      // 1) Via proxy seguro na Planilha Google (Código.gs)
+      // 1) Usa o servidor da Planilha Google (Código.gs) com o endpoint oficial /v1beta/interactions
       if (hasCloudBackend()) {
         const res = await callBackendAction('synthesizeSpeech', {
           text,
@@ -1881,55 +1884,88 @@
           optionalClientKey: (state.customApiKey || '').trim()
         });
         if (res && res.ok && res.audioBase64) {
+          window._lastTtsMeta = { voice: res.voice || voiceName, model: res.model || 'Gemini TTS' };
           const url = buildPlayableAudioUrl(res.audioBase64, res.mimeType || 'audio/wav');
           putCacheEntryUrl(cacheKey, url);
           return url;
         }
-        throw new Error(res?.error || 'Falha na síntese neural.');
+        throw new Error(res?.error || 'Falha na síntese neural no servidor.');
       }
 
-      // 2) Chamada direta caso o usuário tenha salvo a chave localmente sem conectar Planilha
+      // 2) Modo sem Planilha (chave local direta no navegador)
       const localKey = (state.customApiKey || '').trim();
       if (!localKey) throw new Error('Sem chave Gemini configurada.');
 
-      const payloadVariants = [
-        {
-          contents: [{ role: 'user', parts: [{ text, speechMetadata: { style } }] }],
-          generationConfig: {
-            responseModalities: ['AUDIO'],
-            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } }
-          }
-        },
-        {
-          contents: [{ role: 'user', parts: [{ text }] }],
-          generationConfig: {
-            responseModalities: ['AUDIO'],
-            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } }
-          }
-        }
-      ];
-
+      let lastErr = 'Modelo de voz neural indisponível.';
       for (const model of AI_TTS_FALLBACK_MODELS) {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(localKey)}`;
-        for (const body of payloadVariants) {
+        if (/^gemini-3\.8/i.test(model)) {
+          const res = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': localKey },
+            body: JSON.stringify({
+              model,
+              input: [{
+                type: 'user_input',
+                content: [{
+                  type: 'text',
+                  text,
+                  annotations: [{ type: 'speech_metadata', style }]
+                }]
+              }],
+              response_format: { type: 'audio' },
+              generation_config: { speech_config: [{ voice: voiceName }] }
+            })
+          });
+          if (res.ok) {
+            const json = await res.json();
+            let audioItem = json?.output_audio;
+            if (!audioItem?.data && Array.isArray(json?.steps)) {
+              for (const st of json.steps) {
+                for (const c of (st.content || [])) {
+                  if (c?.type === 'audio' && c.data) audioItem = c;
+                }
+              }
+            }
+            if (audioItem?.data) {
+              window._lastTtsMeta = { voice: voiceName, model };
+              const blobUrl = buildPlayableAudioUrl(audioItem.data, audioItem.mime_type || audioItem.mimeType || 'audio/wav');
+              putCacheEntryUrl(cacheKey, blobUrl);
+              return blobUrl;
+            }
+          } else {
+            const errJson = await res.json().catch(() => ({}));
+            lastErr = `${model}:${errJson?.error?.message || ('HTTP ' + res.status)}`;
+          }
+        } else {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(localKey)}`;
           const res = await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(body)
+            body: JSON.stringify({
+              contents: [{ role: 'user', parts: [{ text }] }],
+              generationConfig: {
+                responseModalities: ['AUDIO'],
+                speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } }
+              }
+            })
           });
-          if (res.status === 404) break;
-          if (!res.ok) continue;
-          const json = await res.json();
-          const parts = json?.candidates?.[0]?.content?.parts || [];
-          const inline = parts.find(p => p.inlineData?.data)?.inlineData;
-          if (inline?.data) {
-            const blobUrl = buildPlayableAudioUrl(inline.data, inline.mimeType || 'audio/wav');
-            putCacheEntryUrl(cacheKey, blobUrl);
-            return blobUrl;
+          if (res.ok) {
+            const json = await res.json();
+            const parts = json?.candidates?.[0]?.content?.parts || [];
+            const inline = parts.find(p => p.inlineData?.data)?.inlineData;
+            if (inline?.data) {
+              window._lastTtsMeta = { voice: voiceName, model };
+              const blobUrl = buildPlayableAudioUrl(inline.data, inline.mimeType || 'audio/L16;codec=pcm;rate=24000');
+              putCacheEntryUrl(cacheKey, blobUrl);
+              return blobUrl;
+            }
+          } else {
+            const errJson = await res.json().catch(() => ({}));
+            lastErr = `${model}:${errJson?.error?.message || ('HTTP ' + res.status)}`;
           }
         }
       }
-      throw new Error('Modelo de voz neural indisponível.');
+      throw new Error(lastErr);
     }
 
     function updateAudioButtonsUI() {
@@ -2143,11 +2179,65 @@
       speakText(text, rate, lang, null, speechId);
     }
 
-    function testSelectedVoice(lang = 'en-US') {
+    async function testSelectedVoice(lang = 'en-US') {
+      unlockIosAudioOnce();
+      const speechId = 'test-voice-' + lang;
+      if ((state.audio.isSpeaking || state.audio.isLoadingSpeech) && state.audio.activeSpeechId === speechId) {
+        stopAllAudio();
+        return;
+      }
+
       const sample = lang.startsWith('pt')
-        ? 'Olá! Sua pronúncia está excelente. Vamos continuar praticando juntos!'
-        : 'Hello Doctor! The nervous tissue consists of a diverse array of specialized cells.';
-      toggleSpeak('test-voice-' + lang, sample, state.audio.rate || 0.85, lang);
+        ? 'Olá! Sua pronúncia está muito boa. Vamos continuar praticando juntos!'
+        : "Hello Doctor! The nervous tissue consists of a diverse array of specialized cells.";
+
+      // Se estiver no modo Offline, testa normalmente a voz do aparelho
+      if (state.audio.ttsEngine === 'browser') {
+        toggleSpeak(speechId, sample, state.audio.rate || 0.85, lang);
+        return;
+      }
+
+      // No modo Neural IA, testa direto e mostra confirmação verde ou erro exato (sem cair em silêncio na voz feminina)
+      stopAllAudio();
+      state.audio.speechGen++;
+      const myGen = state.audio.speechGen;
+      state.audio.activeSpeechId = speechId;
+      state.audio.isLoadingSpeech = true;
+      updateAudioButtonsUI();
+
+      try {
+        const blobUrl = await fetchNeuralTtsBlobUrl(sample, lang);
+        if (myGen !== state.audio.speechGen) return;
+
+        state.audio.isLoadingSpeech = false;
+        state.audio.isSpeaking = true;
+        updateAudioButtonsUI();
+
+        const meta = window._lastTtsMeta || {};
+        showToast(`🎙️ Voz Neural ativa: ${meta.voice \vert{}\vert{} ''} (${meta.model || 'Gemini TTS'})`);
+
+        neuralAudioPlayer.src = blobUrl;
+        neuralAudioPlayer.playbackRate = Math.max(0.5, Math.min(1.5, state.audio.rate || 0.85));
+        if ('preservesPitch' in neuralAudioPlayer) neuralAudioPlayer.preservesPitch = true;
+        if ('webkitPreservesPitch' in neuralAudioPlayer) neuralAudioPlayer.webkitPreservesPitch = true;
+
+        const finish = () => {
+          if (myGen !== state.audio.speechGen) return;
+          state.audio.isSpeaking = false;
+          state.audio.activeSpeechId = null;
+          updateAudioButtonsUI();
+        };
+        neuralAudioPlayer.onended = finish;
+        neuralAudioPlayer.onerror = finish;
+        await neuralAudioPlayer.play();
+      } catch (err) {
+        if (myGen !== state.audio.speechGen) return;
+        state.audio.isLoadingSpeech = false;
+        state.audio.isSpeaking = false;
+        state.audio.activeSpeechId = null;
+        updateAudioButtonsUI();
+        showToast('Erro na Voz Neural: ' + (err?.message || err), 'error');
+      }
     }
 
     /* ====== FIM DA PARTE 2 DE 5 — COLE A PARTE 3 LOGO ABAIXO ====== */
@@ -6653,20 +6743,20 @@ ${textBlocks.length > 0 ? '\nCONTEÚDO EXTRAÍDO DOS DOCUMENTOS:\n' + textBlocks
             </div>
 
             ${isNeural ? `
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-brand-50/60 border border-brand-200">
-                <div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-brand-50/60 border border-brand-200 overflow-hidden">
+                <div class="min-w-0">
                   <label class="text-[11px] font-semibold text-slate-600 block mb-1">Voz Estúdio Inglês (en-US)</label>
-                  <div class="flex gap-1.5">
-                    <select onchange="state.audio.aiVoiceEn=this.value; saveState();" class="flex-1 text-xs bg-white border border-slate-200 rounded-xl px-3 py-2">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <select onchange="state.audio.aiVoiceEn=this.value; saveState();" class="flex-1 min-w-0 w-full truncate text-xs bg-white border border-slate-200 rounded-xl px-3 py-2">
                       ${AI_STUDIO_VOICES.map(v => `<option value="${v.id}" ${(state.audio.aiVoiceEn || 'Charon') === v.id ? 'selected' : ''}>${escapeHtml(v.label)}</option>`).join('')}
                     </select>
                     <button type="button" data-speech-id="test-voice-en-US" data-play-label="▶" data-stop-label="⏹" onclick="testSelectedVoice('en-US')" title="Testar voz em inglês" class="px-3 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shrink-0">▶</button>
                   </div>
                 </div>
-                <div>
+                <div class="min-w-0">
                   <label class="text-[11px] font-semibold text-slate-600 block mb-1">Voz Estúdio Português (pt-BR)</label>
-                  <div class="flex gap-1.5">
-                    <select onchange="state.audio.aiVoicePt=this.value; saveState();" class="flex-1 text-xs bg-white border border-slate-200 rounded-xl px-3 py-2">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <select onchange="state.audio.aiVoicePt=this.value; saveState();" class="flex-1 min-w-0 w-full truncate text-xs bg-white border border-slate-200 rounded-xl px-3 py-2">
                       ${AI_STUDIO_VOICES.map(v => `<option value="${v.id}" ${(state.audio.aiVoicePt || 'Sulafat') === v.id ? 'selected' : ''}>${escapeHtml(v.label)}</option>`).join('')}
                     </select>
                     <button type="button" data-speech-id="test-voice-pt-BR" data-play-label="▶" data-stop-label="⏹" onclick="testSelectedVoice('pt-BR')" title="Testar voz em português" class="px-3 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shrink-0">▶</button>
@@ -6677,21 +6767,21 @@ ${textBlocks.length > 0 ? '\nCONTEÚDO EXTRAÍDO DOS DOCUMENTOS:\n' + textBlocks
                 </p>
               </div>
             ` : `
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
-                <div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 overflow-hidden">
+                <div class="min-w-0">
                   <label class="text-[11px] font-semibold text-slate-500 block mb-1">Voz do Dispositivo — Inglês (en-US)</label>
-                  <div class="flex gap-1.5">
-                    <select onchange="state.audio.voiceName=this.value; saveState();" class="flex-1 text-xs bg-white border border-slate-200 rounded-xl px-3 py-2">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <select onchange="state.audio.voiceName=this.value; saveState();" class="flex-1 min-w-0 w-full truncate text-xs bg-white border border-slate-200 rounded-xl px-3 py-2">
                       <option value="">Automática (Melhor en-US)</option>
                       ${enVoices.map(v => `<option value="${escapeHtml(v.name)}" ${state.audio.voiceName === v.name ? 'selected' : ''}>${escapeHtml(v.name)} (${v.lang})</option>`).join('')}
                     </select>
                     <button type="button" data-speech-id="test-voice-en-US" data-play-label="▶" data-stop-label="⏹" onclick="testSelectedVoice('en-US')" title="Testar voz" class="px-3 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold shrink-0">▶</button>
                   </div>
                 </div>
-                <div>
+                <div class="min-w-0">
                   <label class="text-[11px] font-semibold text-slate-500 block mb-1">Voz do Dispositivo — Português (pt-BR)</label>
-                  <div class="flex gap-1.5">
-                    <select onchange="state.audio.ptVoiceName=this.value; saveState();" class="flex-1 text-xs bg-white border border-slate-200 rounded-xl px-3 py-2">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <select onchange="state.audio.ptVoiceName=this.value; saveState();" class="flex-1 min-w-0 w-full truncate text-xs bg-white border border-slate-200 rounded-xl px-3 py-2">
                       <option value="">Automática (Melhor pt-BR)</option>
                       ${ptVoices.map(v => `<option value="${escapeHtml(v.name)}" ${state.audio.ptVoiceName === v.name ? 'selected' : ''}>${escapeHtml(v.name)} (${v.lang})</option>`).join('')}
                     </select>
